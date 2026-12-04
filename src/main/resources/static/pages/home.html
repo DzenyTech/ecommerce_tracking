@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EasyShip</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<nav class="navbar">
+
+    <a href="home.html" class="logo">
+        <img src="../images/easypostlogo.png" alt="EasyShip logo">
+    </a>
+
+    <div class="nav-links">
+        <a href="home.html" class="nav-link active">Home</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="orders.html" class="nav-link">Orders</a>
+        <a href="shipments.html" class="nav-link">Shipments</a>
+        <a href="returns.html" class="nav-link">Returns</a>
+    </div>
+
+    <div class="nav-profile">
+        <div class="profile-icon">A</div>
+        <span>Admin</span>
+    </div>
+
+</nav>
+
+<section class="hero-image">
+
+    <div class="hero-content">
+
+        <h1>
+            Shipping made
+            <span>simple.</span>
+        </h1>
+
+        <p>
+            Manage your orders, track shipments and simplify
+            your entire shipping process with EasyShip.
+        </p>
+
+        <a href="orders.html" class="hero-button">
+            View Orders
+        </a>
+
+    </div>
+
+    <img src="../images/easybanner.png" alt="EasyShip shipping">
+
+</section>
+
+<section class="stats-container">
+    <div class="stat-card blue-card">
+
+        <div class="stat-icon">
+            <img src="../images/shopping-bag.png" alt="Orders">
+        </div>
+
+        <div class="stat-info">
+            <h3>Total Orders</h3>
+            <h2>248</h2>
+            <p>Manage and review all customer orders.</p>
+        </div>
+
+        <div class="stat-arrow">→</div>
+
+    </div>
+
+    <div class="stat-card purple-card">
+        <div class="stat-icon">
+            <img src="../images/shopping-bag.png" alt="Shipments">
+        </div>
+
+        <div class="stat-info">
+            <h3>Active Shipments</h3>
+            <h2>36</h2>
+            <p>Monitor shipments and delivery status.</p>
+        </div>
+
+        <div class="stat-arrow">→</div>
+
+    </div>
+
+    <div class="stat-card green-card">
+
+        <div class="stat-icon">
+            <img src="../images/remove.png" alt="Returns">
+        </div>
+
+        <div class="stat-info">
+            <h3>Return Requests</h3>
+            <h2>8</h2>
+            <p>Review and manage customer returns.</p>
+        </div>
+
+        <div class="stat-arrow">→</div>
+
+    </div>
+
+</section>
+
+<main class="dashboard-content" id="dashboard">
+
+    <section class="orders-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">ORDERS MANAGEMENT</span>
+                <h2>Recent Orders</h2>
+                <p>Keep track of your latest customer orders.</p>
+            </div>
+
+            <a href="orders.html" class="view-all-btn">View All Orders →</a>
+        </div>
+
+        <div class="orders-table-wrapper">
+            <table class="orders-table">
+
+                <thead>
+                <tr>
+                    <th>ORDER ID</th>
+                    <th>CUSTOMER</th>
+                    <th>DATE</th>
+                    <th>DESTINATION</th>
+                    <th>STATUS</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td class="order-id">#ES1024</td>
+                    <td>John Smith</td>
+                    <td>Nov 30, 2026</td>
+                    <td>New York, USA</td>
+                    <td><span class="status delivered">Delivered</span></td>
+                </tr>
+
+                <tr>
+                    <td class="order-id">#ES1025</td>
+                    <td>Sarah Wilson</td>
+                    <td>Nov 29, 2026</td>
+                    <td>London, UK</td>
+                    <td><span class="status transit">In Transit</span></td>
+                </tr>
+
+                <tr>
+                    <td class="order-id">#ES1026</td>
+                    <td>David Brown</td>
+                    <td>Nov 29, 2026</td>
+                    <td>Berlin, Germany</td>
+                    <td><span class="status pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                    <td class="order-id">#ES1027</td>
+                    <td>Emily Johnson</td>
+                    <td>Nov 28, 2026</td>
+                    <td>Paris, France</td>
+                    <td><span class="status delivered">Delivered</span></td>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <div class="dashboard-bottom">
+
+        <section class="shipment-card">
+
+            <div class="shipment-card-header">
+                <div>
+                    <span class="dark-card-tag">PERFORMANCE</span>
+                    <h2>Shipment Overview</h2>
+                    <p>Your shipment statistics at a glance.</p>
+                </div>
+
+                <div class="shipment-header-icon">
+                    <img src="../images/shopping-bag.png" alt="">
+                </div>
+            </div>
+
+            <div class="shipment-main-number">
+                <h1>248</h1>
+                <span>Total Shipments</span>
+            </div>
+
+            <div class="shipment-progress">
+                <div class="progress-segment delivered-segment"></div>
+                <div class="progress-segment transit-segment"></div>
+                <div class="progress-segment pending-segment"></div>
+            </div>
+
+            <div class="shipment-legend">
+
+                <div class="legend-item">
+                    <span class="legend-dot delivered-dot"></span>
+                    <div>
+                        <strong>169</strong>
+                        <p>Delivered</p>
+                    </div>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot transit-dot"></span>
+                    <div>
+                        <strong>55</strong>
+                        <p>In Transit</p>
+                    </div>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot pending-dot"></span>
+                    <div>
+                        <strong>24</strong>
+                        <p>Pending</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="activity-card">
+
+            <div class="activity-heading">
+                <div>
+                    <span class="section-tag">SYSTEM UPDATES</span>
+                    <h2>Recent Activity</h2>
+                    <p>What's happening in EasyShip.</p>
+                </div>
+
+                <div class="activity-heading-icon">↗</div>
+            </div>
+
+            <div class="activity-timeline">
+
+                <div class="activity-entry">
+                    <div class="timeline-icon delivered-timeline">✓</div>
+                    <div class="activity-details">
+                        <h4>Order Delivered</h4>
+                        <p>Order #ES1024 was successfully delivered.</p>
+                        <span>10 minutes ago</span>
+                    </div>
+                </div>
+
+                <div class="activity-entry">
+                    <div class="timeline-icon transit-timeline">↗</div>
+                    <div class="activity-details">
+                        <h4>Shipment In Transit</h4>
+                        <p>Shipment #ES1025 is on its way.</p>
+                        <span>1 hour ago</span>
+                    </div>
+                </div>
+
+                <div class="activity-entry">
+                    <div class="timeline-icon pending-timeline">+</div>
+                    <div class="activity-details">
+                        <h4>New Order Received</h4>
+                        <p>Order #ES1026 has been created.</p>
+                        <span>3 hours ago</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <h2>Easy<span>Post</span></h2>
+
+            <p>
+                Simplifying shipping management.
+                Manage orders, track shipments and
+                keep everything organized in one place.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="home.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="orders.html">Orders</a>
+            <a href="shipments.html">Shipments</a>
+            <a href="returns.html">Returns</a>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3>Contact & Support</h3>
+
+            <p>Need help managing your shipments?</p>
+
+            <a href="mailto:support@easyship.com">
+                support@easyship.com
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 EasyShip. All rights reserved.</p>
+
+        <span>Shipping made simple.</span>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

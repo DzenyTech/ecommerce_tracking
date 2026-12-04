@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EasyShip | Orders</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/orders.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="home.html" class="logo">
+        <img src="../images/easypostlogo.png" alt="EasyShip logo">
+    </a>
+
+    <div class="nav-links">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="home.html#dashboard" class="nav-link">Dashboard</a>
+        <a href="orders.html" class="nav-link active">Orders</a>
+        <a href="shipments.html" class="nav-link">Shipments</a>
+        <a href="returns.html" class="nav-link">Returns</a>
+    </div>
+
+    <div class="nav-profile">
+        <div class="profile-icon">A</div>
+        <span>Admin</span>
+    </div>
+
+</nav>
+
+<main class="orders-page">
+
+    <section class="orders-page-header">
+
+        <div>
+            <span class="section-tag">ORDERS MANAGEMENT</span>
+            <h1>Orders</h1>
+            <p>Manage and process all customer orders in one place.</p>
+        </div>
+
+        <div class="orders-header-info">
+            <div class="header-info-icon">📦</div>
+            <div>
+                <span>Order Management</span>
+                <strong>All customer orders</strong>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="orders-stats">
+
+        <div class="order-stat-card">
+
+            <div class="order-stat-icon total-icon">
+                <img src="../images/shopping-bag.png" alt="Total orders">
+            </div>
+
+            <div>
+                <p>Total Orders</p>
+                <h2>248</h2>
+                <span>All registered orders</span>
+            </div>
+
+        </div>
+
+        <div class="order-stat-card">
+
+            <div class="order-stat-icon pending-icon">
+                <img src="../images/clock.png" alt="Pending orders">
+            </div>
+
+            <div>
+                <p>Pending Orders</p>
+                <h2>24</h2>
+                <span>Waiting for shipment</span>
+            </div>
+
+        </div>
+
+        <div class="order-stat-card">
+
+            <div class="order-stat-icon shipped-icon">
+                <img src="../images/delivery.png" alt="Shipped orders">
+            </div>
+
+            <div>
+                <p>Shipped Orders</p>
+                <h2>55</h2>
+                <span>Currently in transit</span>
+            </div>
+
+        </div>
+
+        <div class="order-stat-card">
+
+            <div class="order-stat-icon delivered-icon">
+                <img src="../images/delivered.png" alt="Delivered orders">
+            </div>
+
+            <div>
+                <p>Delivered Orders</p>
+                <h2>169</h2>
+                <span>Successfully delivered</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="orders-list-section">
+
+        <div class="orders-list-header">
+
+            <div>
+                <h2>All Orders</h2>
+                <p>View, search and manage your customer orders.</p>
+            </div>
+
+            <div class="orders-count">
+                <span class="count-dot"></span>
+                <span id="ordersCount">8 orders</span>
+            </div>
+
+        </div>
+
+        <div class="orders-toolbar">
+
+            <div class="orders-search">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                        type="text"
+                        id="orderSearch"
+                        placeholder="Search by order ID or customer..."
+                >
+
+            </div>
+
+            <div class="orders-filter">
+
+                <label for="statusFilter">Status:</label>
+
+                <select id="statusFilter">
+
+                    <option value="all">All Orders</option>
+                    <option value="pending">Pending</option>
+                    <option value="transit">In Transit</option>
+                    <option value="delivered">Delivered</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="orders-table-wrapper">
+
+            <table class="orders-table">
+
+                <thead>
+
+                <tr>
+                    <th>ORDER ID</th>
+                    <th>CUSTOMER</th>
+                    <th>ORDER DATE</th>
+                    <th>DESTINATION</th>
+                    <th>ITEMS</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+
+                </thead>
+
+                <tbody id="ordersTableBody">
+
+                <tr data-status="delivered">
+
+                    <td class="order-id">#ES1024</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-blue">JS</div>
+                            <span>John Smith</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 30, 2026</td>
+                    <td>New York, USA</td>
+                    <td>3 items</td>
+
+                    <td>
+                        <span class="status delivered">Delivered</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn view-btn"
+                                type="button"
+                                onclick="viewOrder('#ES1024')">
+                            View
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr data-status="transit">
+
+                    <td class="order-id">#ES1025</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-purple">SW</div>
+                            <span>Sarah Wilson</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 29, 2026</td>
+                    <td>London, UK</td>
+                    <td>2 items</td>
+
+                    <td>
+                        <span class="status transit">In Transit</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn view-btn"
+                                type="button"
+                                onclick="viewOrder('#ES1025')">
+                            View
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr data-status="pending">
+
+                    <td class="order-id">#ES1026</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-green">DB</div>
+                            <span>David Brown</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 29, 2026</td>
+                    <td>Berlin, Germany</td>
+                    <td>4 items</td>
+
+                    <td>
+                        <span class="status pending">Pending</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn ship-btn"
+                                type="button"
+                                onclick="shipOrder('#ES1026')">
+                            Ship Order →
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr data-status="delivered">
+
+                    <td class="order-id">#ES1027</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-orange">EJ</div>
+                            <span>Emily Johnson</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 28, 2026</td>
+                    <td>Paris, France</td>
+                    <td>1 item</td>
+
+                    <td>
+                        <span class="status delivered">Delivered</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn view-btn"
+                                type="button"
+                                onclick="viewOrder('#ES1027')">
+                            View
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr data-status="pending">
+
+                    <td class="order-id">#ES1028</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-purple">MJ</div>
+                            <span>Michael Jones</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 28, 2026</td>
+                    <td>Rome, Italy</td>
+                    <td>2 items</td>
+
+                    <td>
+                        <span class="status pending">Pending</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn ship-btn"
+                                type="button"
+                                onclick="shipOrder('#ES1028')">
+                            Ship Order →
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr data-status="transit">
+
+                    <td class="order-id">#ES1029</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-blue">OL</div>
+                            <span>Olivia Lee</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 27, 2026</td>
+                    <td>Madrid, Spain</td>
+                    <td>5 items</td>
+
+                    <td>
+                        <span class="status transit">In Transit</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn view-btn"
+                                type="button"
+                                onclick="viewOrder('#ES1029')">
+                            View
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr data-status="delivered">
+
+                    <td class="order-id">#ES1030</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-green">WT</div>
+                            <span>William Taylor</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 26, 2026</td>
+                    <td>Amsterdam, Netherlands</td>
+                    <td>2 items</td>
+
+                    <td>
+                        <span class="status delivered">Delivered</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn view-btn"
+                                type="button"
+                                onclick="viewOrder('#ES1030')">
+                            View
+                        </button>
+                    </td>
+
+                </tr>
+
+                <tr data-status="pending">
+
+                    <td class="order-id">#ES1031</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="customer-avatar avatar-orange">SC</div>
+                            <span>Sophia Clark</span>
+                        </div>
+                    </td>
+
+                    <td>Nov 25, 2026</td>
+                    <td>Vienna, Austria</td>
+                    <td>3 items</td>
+
+                    <td>
+                        <span class="status pending">Pending</span>
+                    </td>
+
+                    <td>
+                        <button class="order-action-btn ship-btn"
+                                type="button"
+                                onclick="shipOrder('#ES1031')">
+                            Ship Order →
+                        </button>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="no-orders" id="noOrders" style="display: none;">
+
+                <div>📦</div>
+
+                <h3>No orders found</h3>
+
+                <p>Try changing your search or filter criteria.</p>
+
+            </div>
+
+        </div>
+
+        <div class="orders-table-footer">
+
+            <p>Showing <strong id="showingOrders">8</strong> of 8 orders</p>
+
+            <span>All orders are displayed</span>
+
+        </div>
+
+    </section>
+
+    <section class="orders-info-card">
+
+        <div class="orders-info-icon">i</div>
+
+        <div>
+            <h3>Order Processing</h3>
+
+            <p>
+                Select <strong>Ship Order</strong> to create a shipment,
+                compare available delivery rates and generate a shipping label
+                through EasyPost.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <h2>Easy<span>Post</span></h2>
+
+            <p>
+                Simplifying shipping management.
+                Manage orders, track shipments and
+                keep everything organized in one place.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="home.html">Home</a>
+            <a href="home.html#dashboard">Dashboard</a>
+            <a href="orders.html">Orders</a>
+            <a href="shipments.html">Shipments</a>
+            <a href="returns.html">Returns</a>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3>Contact & Support</h3>
+
+            <p>Need help managing your shipments?</p>
+
+            <a href="mailto:support@easyship.com">
+                support@easyship.com
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 EasyShip. All rights reserved.</p>
+
+        <span>Shipping made simple.</span>
+
+    </div>
+
+</footer>
+
+<script>
+
+    const searchInput = document.getElementById("orderSearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const tableBody = document.getElementById("ordersTableBody");
+
+    const noOrders = document.getElementById("noOrders");
+    const ordersCount = document.getElementById("ordersCount");
+    const showingOrders = document.getElementById("showingOrders");
+
+    function filterOrders() {
+
+        const searchValue = searchInput.value.toLowerCase();
+        const selectedStatus = statusFilter.value;
+
+        const rows = tableBody.querySelectorAll("tr");
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+
+            const orderText = row.textContent.toLowerCase();
+            const orderStatus = row.dataset.status;
+
+            const matchesSearch = orderText.includes(searchValue);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                orderStatus === selectedStatus;
+
+            if (matchesSearch && matchesStatus) {
+
+                row.style.display = "";
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+        ordersCount.textContent =
+            visibleCount + (visibleCount === 1 ? " order" : " orders");
+
+        showingOrders.textContent = visibleCount;
+
+        noOrders.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+    searchInput.addEventListener("input", filterOrders);
+
+    statusFilter.addEventListener("change", filterOrders);
+
+    function viewOrder(orderId) {
+
+        alert("Order details: " + orderId);
+
+    }
+
+    function shipOrder(orderId) {
+
+        alert("Shipment processing will be connected to the EasyPost API for " + orderId);
+
+    }
+
+</script>
+
+</body>
+</html>
