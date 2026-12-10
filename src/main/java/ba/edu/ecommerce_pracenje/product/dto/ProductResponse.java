@@ -10,6 +10,10 @@ public class ProductResponse {
     private String name;
     private String description;
     private BigDecimal price;
+    private BigDecimal defaultWeightOunces;
+    private BigDecimal defaultLengthInches;
+    private BigDecimal defaultWidthInches;
+    private BigDecimal defaultHeightInches;
     private Boolean isActive;
     private LocalDateTime createdAt;
 
@@ -21,6 +25,10 @@ public class ProductResponse {
             String name,
             String description,
             BigDecimal price,
+            BigDecimal defaultWeightOunces,
+            BigDecimal defaultLengthInches,
+            BigDecimal defaultWidthInches,
+            BigDecimal defaultHeightInches,
             Boolean isActive,
             LocalDateTime createdAt) {
 
@@ -28,6 +36,10 @@ public class ProductResponse {
         this.name = name;
         this.description = description;
         this.price = price;
+        this.defaultWeightOunces = defaultWeightOunces;
+        this.defaultLengthInches = defaultLengthInches;
+        this.defaultWidthInches = defaultWidthInches;
+        this.defaultHeightInches = defaultHeightInches;
         this.isActive = isActive;
         this.createdAt = createdAt;
     }
@@ -46,6 +58,22 @@ public class ProductResponse {
 
     public BigDecimal getPrice() {
         return price;
+    }
+
+    public BigDecimal getDefaultWeightOunces() {
+        return defaultWeightOunces;
+    }
+
+    public BigDecimal getDefaultLengthInches() {
+        return defaultLengthInches;
+    }
+
+    public BigDecimal getDefaultWidthInches() {
+        return defaultWidthInches;
+    }
+
+    public BigDecimal getDefaultHeightInches() {
+        return defaultHeightInches;
     }
 
     public Boolean getIsActive() {

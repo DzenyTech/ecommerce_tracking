@@ -203,6 +203,33 @@
     margin-bottom: 22px;
 }
 
+.orders-message {
+    margin: -8px 0 16px;
+    color: #b42318;
+    font-size: 12px;
+}
+
+.orders-table .order-detail-row:hover {
+    background-color: transparent;
+}
+
+.order-detail-content {
+    padding: 14px 18px;
+    background-color: #f4f7fc;
+    border-radius: 8px;
+    color: #52617d;
+    white-space: normal;
+}
+
+.order-detail-content p,
+.order-detail-content ul {
+    margin: 0 0 8px;
+}
+
+.order-detail-content li {
+    margin-left: 18px;
+}
+
 .orders-search {
     width: 350px;
     height: 43px;
@@ -279,7 +306,7 @@
 
 .orders-table {
     width: 100%;
-    min-width: 900px;
+    min-width: 1120px;
     border-collapse: collapse;
     text-align: left;
 }
@@ -392,6 +419,59 @@
 .orders-table .pending {
     background-color: #fff3dc;
     color: #b7791f;
+}
+
+.return-requested-badge {
+    display: inline-block;
+    margin: 5px 0 0;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #ffebe8;
+    color: #b43e37;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.return-approved { background: #e7f2ff; color: #1765c1; }
+.return-label-generated { background: #e4f5ec; color: #20845b; }
+.return-rejected { background: #f0f1f3; color: #667085; }
+
+.orders-return-cell {
+    min-width: 180px;
+    white-space: normal !important;
+}
+
+.order-return-request-badge,
+.order-no-return-request {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.order-return-request-badge {
+    background: #fff0df;
+    color: #a64b18;
+}
+
+.order-no-return-request {
+    background: #f0f1f3;
+    color: #667085;
+}
+
+.orders-return-cell small {
+    display: block;
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.orders-return-cell .order-return-request-status {
+    color: #a64b18;
+    font-weight: 700;
 }
 
 .order-action-btn {

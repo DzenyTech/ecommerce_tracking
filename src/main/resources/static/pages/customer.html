@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopShip | My portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/portal.css">
+    <link rel="stylesheet" href="../css/shell.css">
+</head>
+<body data-role="USER" class="portal-page">
+<nav class="navbar">
+    <a href="customer.html" class="logo"><img src="../images/easypostlogo.png" alt="ShopShip logo"></a>
+    <div class="nav-links"></div>
+</nav>
+<main class="portal-main">
+    <header class="portal-welcome">
+        <div>
+            <span class="section-tag">CUSTOMER PORTAL</span>
+            <h1>Welcome, <span id="customerName">Customer</span></h1>
+            <p>Create an order, follow delivery updates and request a return from one place.</p>
+        </div>
+        <div class="portal-welcome-mark">⌂</div>
+    </header>
+    <p id="portalMessage" class="portal-message" role="status" hidden></p>
+
+    <section class="portal-section order-create-section">
+        <div class="portal-section-heading">
+            <div><span class="portal-kicker">NEW ORDER</span><h2>Create an order</h2><p>Select a product and enter the parcel and Bosnia and Herzegovina delivery details.</p></div>
+        </div>
+        <form id="customerOrderForm" class="portal-form">
+            <div class="portal-form-grid">
+                <label class="portal-field portal-field-wide">Product
+                    <select id="productSelect" name="productId" required><option value="">Loading products…</option></select>
+                </label>
+                <label class="portal-field">Quantity
+                    <input name="quantity" type="number" min="1" value="1" required>
+                </label>
+                <label class="portal-field">Weight (oz)
+                    <input id="weightOunces" name="weightOunces" type="number" min="0.1" step="0.1" value="16" required>
+                    <small id="weightMetricHint" aria-live="polite">16 oz ≈ 0.5 kg</small>
+                </label>
+                <label class="portal-field">Length (in)
+                    <input name="lengthInches" type="number" min="0.1" step="0.1" value="10" required>
+                </label>
+                <label class="portal-field">Width (in)
+                    <input name="widthInches" type="number" min="0.1" step="0.1" value="8" required>
+                </label>
+                <label class="portal-field">Height (in)
+                    <input name="heightInches" type="number" min="0.1" step="0.1" value="4" required>
+                </label>
+                <label class="portal-field">Recipient name
+                    <input id="shippingName" name="shippingName" autocomplete="name" required>
+                </label>
+                <label class="portal-field">Recipient phone
+                    <input id="shippingPhone" name="shippingPhone" type="tel" autocomplete="tel" placeholder="+387 61 123 456">
+                </label>
+                <label class="portal-field portal-field-wide">Street address
+                    <input name="shippingStreet" autocomplete="street-address" required>
+                </label>
+                <label class="portal-field">City
+                    <input name="shippingCity" required>
+                </label>
+                <label class="portal-field">Postal code
+                    <input name="shippingPostalCode" autocomplete="postal-code" required>
+                </label>
+                <label class="portal-field">Country
+                    <input value="Bosnia and Herzegovina (BA)" readonly aria-label="Country Bosnia and Herzegovina">
+                </label>
+            </div>
+            <div class="portal-form-actions">
+                <p>Shipping country is set to Bosnia and Herzegovina (BA).</p>
+                <button class="portal-primary-button" id="placeOrderButton" type="submit">Place order <span aria-hidden="true">→</span></button>
+            </div>
+        </form>
+    </section>
+
+    <section class="portal-section my-orders-section">
+        <div class="portal-section-heading portal-orders-heading">
+            <div><span class="portal-kicker">ORDER HISTORY</span><h2>My orders</h2><p>Shipment status and available return actions for your orders.</p></div>
+            <button type="button" class="portal-secondary-button" id="refreshOrdersButton">Refresh</button>
+        </div>
+        <div id="customerOrders" class="customer-orders-grid">
+            <div class="portal-empty">Loading your orders…</div>
+        </div>
+    </section>
+</main>
+<script src="../js/app.js"></script>
+<script src="../js/customer.js"></script>
+</body>
+</html>

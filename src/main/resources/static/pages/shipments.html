@@ -1,24 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Shipments | EasyShip</title>
-
+    <title>Shipments | ShopShip</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/shipments.css">
+    <link rel="stylesheet" href="../css/shell.css">
 </head>
 
-<body>
-
+<body data-role="ADMIN">
 <nav class="navbar">
-
     <a href="home.html" class="logo">
-        <img src="../images/easypostlogo.png" alt="EasyShip logo">
+        <img src="../images/easypostlogo.png" alt="ShopShip logo">
     </a>
-
     <div class="nav-links">
         <a href="home.html" class="nav-link">Home</a>
         <a href="home.html#dashboard" class="nav-link">Dashboard</a>
@@ -26,551 +21,217 @@
         <a href="shipments.html" class="nav-link active">Shipments</a>
         <a href="returns.html" class="nav-link">Returns</a>
     </div>
-
     <div class="nav-profile">
         <div class="profile-icon">A</div>
         <span>Admin</span>
     </div>
-
 </nav>
 
 <main class="shipments-page">
+    <header class="page-heading">
+        <div>
+            <span class="eyebrow">OPERATIONS / SHIPPING</span>
+            <h1>Shipment workspace</h1>
+            <p>Prepare packages, compare carrier rates and follow delivery progress.</p>
+        </div>
+        <a class="secondary-button" href="orders.html">View orders <span aria-hidden="true">→</span></a>
+    </header>
 
-    <section class="shipment-hero">
-
-        <div class="hero-decoration hero-decoration-one"></div>
-        <div class="hero-decoration hero-decoration-two"></div>
-
-        <div class="shipment-hero-content">
-
-            <span class="hero-label">
-                SHIPPING MANAGEMENT
-            </span>
-
-            <h1>
-                Shipments made
-                <span>simple.</span>
-            </h1>
-
-            <p>
-                Keep track of every package, monitor delivery progress
-                and manage your shipments in one place.
-            </p>
-
-            <a href="orders.html" class="hero-shipment-btn">
-                <span>+</span>
-                Create New Shipment
-            </a>
-
+    <section class="order-summary-card panel" id="orderSummary" aria-labelledby="orderSummaryTitle" aria-live="polite">
+        <div class="summary-empty" id="orderSummaryEmpty">
+            <span class="summary-empty-icon" aria-hidden="true">01</span>
+            <div>
+                <span class="eyebrow">ORDER OVERVIEW</span>
+                <h2 id="orderSummaryTitle">Choose an order to get started</h2>
+                <p>Enter an order ID below or open a shipment's details to see its destination, items and tracking status.</p>
+            </div>
         </div>
 
-        <div class="shipment-hero-visual">
+        <div class="summary-content" id="orderSummaryContent" hidden>
+            <div class="summary-heading">
+                <div>
+                    <span class="eyebrow">ORDER OVERVIEW</span>
+                    <h2 id="summaryCustomerName">Customer</h2>
+                    <p id="summaryOrderMeta"></p>
+                </div>
+                <div class="summary-status-actions">
+                    <span class="status-badge" id="summaryStatusBadge">Awaiting shipment</span>
+                    <button class="text-button" id="refreshStatusButton" type="button" hidden>Refresh status</button>
+                </div>
+            </div>
 
-            <div class="hero-circle"></div>
+            <div class="progress-section" aria-label="Shipment progress">
+                <div class="progress-track"><span id="progressFill"></span></div>
+                <div class="progress-steps" id="progressSteps">
+                    <div class="progress-step" data-progress-step="pre_transit"><span>1</span><small>Label created</small></div>
+                    <div class="progress-step" data-progress-step="in_transit"><span>2</span><small>In transit</small></div>
+                    <div class="progress-step" data-progress-step="out_for_delivery"><span>3</span><small>Out for delivery</small></div>
+                    <div class="progress-step" data-progress-step="delivered"><span>4</span><small>Delivered</small></div>
+                </div>
+            </div>
 
-            <div class="package-box">
-
-                <div class="package-top"></div>
-
-                <div class="package-front">
-                    <div class="package-tape"></div>
-                    <div class="package-logo">E</div>
-                    <div class="package-lines">
-                        <span></span>
-                        <span></span>
-                        <span></span>
+            <div class="summary-grid">
+                <div class="summary-detail">
+                    <div class="summary-detail-heading">
+                        <span class="detail-icon" aria-hidden="true">⌖</span>
+                        <div>
+                            <span class="detail-label">SHIP TO</span>
+                            <strong id="summaryAddressName">—</strong>
+                        </div>
                     </div>
+                    <p id="summaryAddress"></p>
                 </div>
-
-                <div class="package-side"></div>
-
+                <div class="summary-detail items-detail">
+                    <div class="summary-detail-heading">
+                        <span class="detail-icon" aria-hidden="true">▤</span>
+                        <div>
+                            <span class="detail-label">ORDER ITEMS</span>
+                            <strong id="summaryItemCount">—</strong>
+                        </div>
+                    </div>
+                    <ul id="summaryItems"></ul>
+                    <strong class="order-total" id="summaryTotal"></strong>
+                </div>
+                <aside class="tracking-status-card">
+                    <span class="detail-label">EASYPOST TRACKING</span>
+                    <strong class="tracking-status-title" id="summaryTrackingStatus">Not shipped</strong>
+                    <span class="tracking-code" id="summaryTrackingCode">Create a shipment to receive tracking.</span>
+                    <span class="last-updated" id="summaryLastUpdated">No tracking activity yet</span>
+                    <a class="tracking-link" id="summaryTrackingLink" href="#" target="_blank" rel="noopener" hidden>
+                        Open official tracking <span aria-hidden="true">↗</span>
+                    </a>
+                    <span class="tracking-link-placeholder" id="summaryNoTracking">Tracking link appears after label purchase.</span>
+                </aside>
             </div>
-
-            <div class="floating-icon floating-check">
-                ✓
-            </div>
-
-            <div class="floating-icon floating-truck">
-                <span>↗</span>
-            </div>
-
-            <div class="floating-text">
-                <span class="floating-dot"></span>
-                Shipping process simplified
-            </div>
-
         </div>
-
     </section>
 
-    <section class="tracking-section">
-
-        <div class="tracking-icon">
-            <span>⌕</span>
-        </div>
-
-        <div class="tracking-content">
-
-            <h2>Track your shipment</h2>
-
-            <p>
-                Enter a tracking number to check the delivery progress
-                of your package.
-            </p>
-
-        </div>
-
-        <div class="tracking-form">
-
-            <input
-                    type="text"
-                    placeholder="Enter tracking number..."
-            >
-
-            <button type="button">
-                Track Package
-                <span>→</span>
-            </button>
-
-        </div>
-
-    </section>
-
-    <section class="journey-section">
-
-        <div class="journey-heading">
-
+    <section class="tracking-lookup panel" aria-labelledby="trackingLookupTitle">
+        <div class="lookup-copy">
+            <span class="lookup-icon" aria-hidden="true">⌕</span>
             <div>
-                <span class="section-tag">DELIVERY PROCESS</span>
-                <h2>Every step, under control.</h2>
-                <p>Follow the journey of your shipment from start to finish.</p>
+                <h2 id="trackingLookupTitle">Track a package</h2>
+                <p>Look up a shipment by its tracking number.</p>
             </div>
-
         </div>
-
-        <div class="journey-card">
-
-            <div class="journey-step">
-
-                <div class="journey-step-icon label-icon">
-                    <span>▤</span>
-                </div>
-
-                <div class="journey-step-info">
-                    <h3>Label Created</h3>
-                    <p>
-                        A shipping label is generated
-                        and the package is prepared.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="journey-line">
-                <span></span>
-            </div>
-
-            <div class="journey-step">
-
-                <div class="journey-step-icon transit-icon">
-                    <span>↗</span>
-                </div>
-
-                <div class="journey-step-info">
-                    <h3>In Transit</h3>
-                    <p>
-                        The carrier has received the package
-                        and it is on its way.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="journey-line">
-                <span></span>
-            </div>
-
-            <div class="journey-step">
-
-                <div class="journey-step-icon delivered-icon">
-                    <span>✓</span>
-                </div>
-
-                <div class="journey-step-info">
-                    <h3>Delivered</h3>
-                    <p>
-                        The package has successfully
-                        reached its destination.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-
+        <form class="tracking-form" id="trackPackageForm">
+            <label class="visually-hidden" for="trackingCodeInput">Tracking number</label>
+            <input id="trackingCodeInput" type="text" placeholder="Enter tracking number" autocomplete="off">
+            <button class="secondary-button" id="trackPackageButton" type="submit">Track package <span aria-hidden="true">→</span></button>
+        </form>
     </section>
 
-    <section class="your-shipments-section">
-
-        <div class="shipments-heading">
-
+    <section class="panel create-shipment-panel" aria-labelledby="createShipmentTitle">
+        <div class="panel-heading">
             <div>
-                <span class="section-tag">SHIPMENT OVERVIEW</span>
-                <h2>Your Shipments</h2>
-                <p>
-                    View and manage all shipments created through EasyPost.
-                </p>
+                <span class="eyebrow">NEW SHIPMENT</span>
+                <h2 id="createShipmentTitle">Package details</h2>
+                <p>Choose an order and enter the parcel measurements to compare rates.</p>
             </div>
-
-            <a href="orders.html" class="view-orders-btn">
-                Go to Orders
-                <span>→</span>
-            </a>
-
         </div>
 
-        <div class="shipments-table-container">
+        <form id="createShipmentForm" class="shipment-form">
+            <label class="form-field" for="orderIdInput">
+                <span>Order ID</span>
+                <input id="orderIdInput" name="orderId" type="number" min="1" step="1" required placeholder="e.g. 1024" list="orderSuggestions" inputmode="numeric">
+                <datalist id="orderSuggestions"></datalist>
+            </label>
+            <label class="form-field" for="weightInput">
+                <span>Weight <small>oz</small></span>
+                <input id="weightInput" name="weightOunces" type="number" min="0.1" step="0.1" value="16" required>
+            </label>
+            <label class="form-field" for="lengthInput">
+                <span>Length <small>in</small></span>
+                <input id="lengthInput" name="lengthInches" type="number" min="0.1" step="0.1" value="10" required>
+            </label>
+            <label class="form-field" for="widthInput">
+                <span>Width <small>in</small></span>
+                <input id="widthInput" name="widthInches" type="number" min="0.1" step="0.1" value="8" required>
+            </label>
+            <label class="form-field" for="heightInput">
+                <span>Height <small>in</small></span>
+                <input id="heightInput" name="heightInches" type="number" min="0.1" step="0.1" value="4" required>
+            </label>
+            <div class="form-actions">
+                <button class="primary-button" id="getRatesButton" type="submit">
+                    <span class="button-spinner" id="ratesSpinner" aria-hidden="true" hidden></span>
+                    <span id="ratesButtonText">Get EasyPost rates</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </form>
+        <p class="form-message" id="shipmentMessage" role="status" aria-live="polite" hidden></p>
+    </section>
 
+    <section class="rates-section" id="ratesSection" aria-labelledby="ratesTitle" hidden>
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">COMPARE OPTIONS</span>
+                <h2 id="ratesTitle">Available carrier rates</h2>
+            </div>
+            <span class="result-count" id="rateCount"></span>
+        </div>
+        <div class="rate-grid" id="shipmentRates"></div>
+    </section>
+
+    <section class="purchase-result panel" id="shipmentResult" aria-live="polite" hidden></section>
+
+    <section class="panel shipments-list-panel" aria-labelledby="shipmentsTitle">
+        <div class="panel-heading shipments-list-heading">
+            <div>
+                <span class="eyebrow">SHIPMENT OVERVIEW</span>
+                <h2 id="shipmentsTitle">Your shipments</h2>
+                <p>Review labels, carriers and delivery status.</p>
+            </div>
+            <span class="result-count" id="shipmentCount">Loading…</span>
+        </div>
+        <div class="table-wrap">
             <table class="shipments-table">
-
                 <thead>
                 <tr>
-                    <th>Shipment ID</th>
-                    <th>Order ID</th>
-                    <th>Tracking Number</th>
-                    <th>Carrier</th>
-                    <th>Destination</th>
-                    <th>Status</th>
-                    <th>Action</th>
+                    <th scope="col">Shipment</th>
+                    <th scope="col">Order</th>
+                    <th scope="col">Tracking number</th>
+                    <th scope="col">Carrier / service</th>
+                    <th scope="col">Destination</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
                 </tr>
                 </thead>
-
-                <tbody>
-                <tr>
-                    <td class="shipment-id">SHP-10024</td>
-                    <td>#ORD-2048</td>
-                    <td class="tracking-number">1Z85X42A0392847512</td>
-                    <td>
-                        <span class="carrier-name">UPS</span>
-                    </td>
-                    <td>Austin, TX</td>
-                    <td>
-                        <span class="shipment-status in-transit">
-                            <span></span>
-                            In Transit
-                        </span>
-                    </td>
-                    <td>
-                        <button class="shipment-view-btn"
-                                onclick="openShipmentModal()">
-                            View Details
-                            <span>→</span>
-                        </button>
-                    </td>
-                </tr>
+                <tbody id="shipmentsTableBody">
+                <tr><td class="table-message" colspan="7">Loading shipments…</td></tr>
                 </tbody>
-
             </table>
-
         </div>
-
     </section>
-
-    <section class="shipment-information">
-
-        <div class="information-icon">
-            i
-        </div>
-
-        <div class="information-content">
-
-            <h3>How does shipment management work?</h3>
-
-            <p>
-                Select an existing order, create a shipment through EasyPost
-                and receive its tracking number, shipping label and delivery
-                information. All created shipments will be displayed here.
-            </p>
-
-        </div>
-
-        <a href="orders.html">
-            Explore Orders →
-        </a>
-
-    </section>
-
 </main>
 
 <footer class="footer">
-
     <div class="footer-content">
-
         <div class="footer-brand">
-
-            <h2>Easy<span>Post</span></h2>
-
-            <p>
-                Simplifying shipping management.
-                Manage orders, track shipments and
-                keep everything organized in one place.
-            </p>
-
+            <h2>Shop<span>Ship</span></h2>
+            <p>Simplifying shipping management. Manage orders, track shipments and keep everything organized in one place.</p>
         </div>
-
         <div class="footer-links">
-
             <h3>Quick Links</h3>
-
             <a href="home.html">Home</a>
             <a href="home.html#dashboard">Dashboard</a>
             <a href="orders.html">Orders</a>
             <a href="shipments.html">Shipments</a>
             <a href="returns.html">Returns</a>
-
         </div>
-
         <div class="footer-contact">
-
-            <h3>Contact & Support</h3>
-
-            <p>Need help managing your shipments?</p>
-
-            <a href="mailto:support@easyship.com">
-                support@easyship.com
-            </a>
-
+            <h3>Contact &amp; Support</h3>
+            <p>Contact your ShopShip administrator for help.</p>
         </div>
-
     </div>
-
     <div class="footer-bottom">
-
-        <p>© 2026 EasyShip. All rights reserved.</p>
-
+        <p>© 2026 ShopShip. All rights reserved.</p>
         <span>Shipping made simple.</span>
-
     </div>
-
 </footer>
 
-<div class="shipment-modal-overlay" id="shipmentModal">
-
-    <div class="shipment-modal">
-
-        <div class="shipment-modal-header">
-
-            <div>
-                <span class="section-tag">SHIPMENT DETAILS</span>
-                <h2>Shipment Information</h2>
-                <p>Complete information about your package.</p>
-            </div>
-
-            <button class="shipment-modal-close"
-                    onclick="closeShipmentModal()">
-                &times;
-            </button>
-
-        </div>
-
-        <div class="modal-shipment-summary">
-
-            <div class="modal-summary-icon">↗</div>
-
-            <div class="modal-summary-info">
-                <span>SHIPMENT ID</span>
-                <h3>SHP-10024</h3>
-                <p>Order #ORD-2048</p>
-            </div>
-
-            <span class="shipment-status in-transit">
-                <span></span>
-                In Transit
-            </span>
-
-        </div>
-
-        <div class="modal-details-grid">
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">TRACKING NUMBER</span>
-                <strong>1Z85X42A0392847512</strong>
-            </div>
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">CARRIER</span>
-                <strong>UPS</strong>
-            </div>
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">SHIPMENT DATE</span>
-                <strong>December 1, 2026</strong>
-            </div>
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">ESTIMATED DELIVERY</span>
-                <strong>December 5, 2026</strong>
-            </div>
-
-        </div>
-
-        <div class="modal-address-section">
-
-            <h3>Delivery Information</h3>
-
-            <div class="modal-address-grid">
-
-                <div class="modal-address-card">
-                    <span class="modal-detail-label">FROM</span>
-                    <h4>Sender Address</h4>
-                    <p>
-                        EasyPost Warehouse<br>
-                        123 Shipping Street<br>
-                        New York, NY 10001
-                    </p>
-                </div>
-
-                <div class="modal-address-card">
-                    <span class="modal-detail-label">DELIVER TO</span>
-                    <h4>Recipient Address</h4>
-                    <p>
-                        Customer Address<br>
-                        456 Delivery Avenue<br>
-                        Austin, TX 78701
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="modal-package-section">
-
-            <h3>Package Information</h3>
-
-            <div class="modal-package-grid">
-
-                <div>
-                    <span class="modal-detail-label">WEIGHT</span>
-                    <strong>2.5 kg</strong>
-                </div>
-
-                <div>
-                    <span class="modal-detail-label">DIMENSIONS</span>
-                    <strong>30 × 20 × 15 cm</strong>
-                </div>
-
-                <div>
-                    <span class="modal-detail-label">SERVICE</span>
-                    <strong>UPS Ground</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="modal-tracking-section">
-
-            <div class="modal-tracking-heading">
-                <div>
-                    <span class="section-tag">TRACKING ACTIVITY</span>
-                    <h3>Shipment History</h3>
-                </div>
-            </div>
-
-            <div class="modal-timeline">
-
-                <div class="timeline-item completed">
-                    <div class="timeline-marker">✓</div>
-                    <div class="timeline-content">
-                        <h4>Label Created</h4>
-                        <p>Shipping label was successfully generated.</p>
-                        <span>December 1, 2026 · 09:30 AM</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item completed">
-                    <div class="timeline-marker">✓</div>
-                    <div class="timeline-content">
-                        <h4>Picked Up</h4>
-                        <p>The carrier has collected the package.</p>
-                        <span>December 2, 2026 · 11:15 AM</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item active">
-                    <div class="timeline-marker">↗</div>
-                    <div class="timeline-content">
-                        <h4>In Transit</h4>
-                        <p>Your package is currently on its way.</p>
-                        <span>December 3, 2026 · 08:45 AM</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item upcoming">
-                    <div class="timeline-marker">4</div>
-                    <div class="timeline-content">
-                        <h4>Out for Delivery</h4>
-                        <p>The package will be delivered to the recipient.</p>
-                        <span>Awaiting update</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item upcoming">
-                    <div class="timeline-marker">5</div>
-                    <div class="timeline-content">
-                        <h4>Delivered</h4>
-                        <p>The package reaches its destination.</p>
-                        <span>Awaiting update</span>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="shipment-modal-footer">
-
-            <span>
-                Tracking information is shown for demonstration purposes.
-            </span>
-
-            <button onclick="closeShipmentModal()">
-                Close
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<script>
-
-    function openShipmentModal() {
-        document.getElementById("shipmentModal").classList.add("show");
-        document.body.style.overflow = "hidden";
-    }
-
-    function closeShipmentModal() {
-        document.getElementById("shipmentModal").classList.remove("show");
-        document.body.style.overflow = "";
-    }
-
-    document.getElementById("shipmentModal").addEventListener("click", function(event) {
-        if (event.target === this) {
-            closeShipmentModal();
-        }
-    });
-
-    document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape") {
-            closeShipmentModal();
-        }
-    });
-
-</script>
-</body>
-
+<script src="../js/app.js"></script>
+<script src="../js/shipments.js"></script>
 </body>
 </html>

@@ -22,6 +22,18 @@ public class Product {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
+    @Column(name = "default_weight_oz", precision = 10, scale = 2)
+    private BigDecimal defaultWeightOunces;
+
+    @Column(name = "default_length_in", precision = 10, scale = 2)
+    private BigDecimal defaultLengthInches;
+
+    @Column(name = "default_width_in", precision = 10, scale = 2)
+    private BigDecimal defaultWidthInches;
+
+    @Column(name = "default_height_in", precision = 10, scale = 2)
+    private BigDecimal defaultHeightInches;
+
     @Column(name = "is_active", nullable = false)
     private Boolean isActive;
 
@@ -57,6 +69,38 @@ public class Product {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+    }
+
+    public BigDecimal getDefaultWeightOunces() {
+        return defaultWeightOunces;
+    }
+
+    public void setDefaultWeightOunces(BigDecimal defaultWeightOunces) {
+        this.defaultWeightOunces = defaultWeightOunces;
+    }
+
+    public BigDecimal getDefaultLengthInches() {
+        return defaultLengthInches;
+    }
+
+    public void setDefaultLengthInches(BigDecimal defaultLengthInches) {
+        this.defaultLengthInches = defaultLengthInches;
+    }
+
+    public BigDecimal getDefaultWidthInches() {
+        return defaultWidthInches;
+    }
+
+    public void setDefaultWidthInches(BigDecimal defaultWidthInches) {
+        this.defaultWidthInches = defaultWidthInches;
+    }
+
+    public BigDecimal getDefaultHeightInches() {
+        return defaultHeightInches;
+    }
+
+    public void setDefaultHeightInches(BigDecimal defaultHeightInches) {
+        this.defaultHeightInches = defaultHeightInches;
     }
 
     public Boolean getIsActive() {

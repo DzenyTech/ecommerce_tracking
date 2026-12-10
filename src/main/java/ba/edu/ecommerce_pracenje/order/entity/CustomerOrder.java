@@ -29,17 +29,35 @@ public class CustomerOrder {
     @Column(name = "shipping_name", nullable = false)
     private String shippingName;
 
+    @Column(name = "shipping_phone")
+    private String shippingPhone;
+
     @Column(name = "shipping_street", nullable = false)
     private String shippingStreet;
 
     @Column(name = "shipping_city", nullable = false)
     private String shippingCity;
 
+    @Column(name = "shipping_state")
+    private String shippingState;
+
     @Column(name = "shipping_postal_code", nullable = false)
     private String shippingPostalCode;
 
     @Column(name = "shipping_country", nullable = false)
     private String shippingCountry;
+
+    @Column(name = "weight_oz", precision = 10, scale = 2)
+    private BigDecimal weightOunces;
+
+    @Column(name = "length_in", precision = 10, scale = 2)
+    private BigDecimal lengthInches;
+
+    @Column(name = "width_in", precision = 10, scale = 2)
+    private BigDecimal widthInches;
+
+    @Column(name = "height_in", precision = 10, scale = 2)
+    private BigDecimal heightInches;
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -86,6 +104,14 @@ public class CustomerOrder {
         this.shippingName = shippingName;
     }
 
+    public String getShippingPhone() {
+        return shippingPhone;
+    }
+
+    public void setShippingPhone(String shippingPhone) {
+        this.shippingPhone = shippingPhone;
+    }
+
     public String getShippingStreet() {
         return shippingStreet;
     }
@@ -102,6 +128,14 @@ public class CustomerOrder {
         this.shippingCity = shippingCity;
     }
 
+    public String getShippingState() {
+        return shippingState;
+    }
+
+    public void setShippingState(String shippingState) {
+        this.shippingState = shippingState;
+    }
+
     public String getShippingPostalCode() {
         return shippingPostalCode;
     }
@@ -116,6 +150,38 @@ public class CustomerOrder {
 
     public void setShippingCountry(String shippingCountry) {
         this.shippingCountry = shippingCountry;
+    }
+
+    public BigDecimal getWeightOunces() {
+        return weightOunces;
+    }
+
+    public void setWeightOunces(BigDecimal weightOunces) {
+        this.weightOunces = weightOunces;
+    }
+
+    public BigDecimal getLengthInches() {
+        return lengthInches;
+    }
+
+    public void setLengthInches(BigDecimal lengthInches) {
+        this.lengthInches = lengthInches;
+    }
+
+    public BigDecimal getWidthInches() {
+        return widthInches;
+    }
+
+    public void setWidthInches(BigDecimal widthInches) {
+        this.widthInches = widthInches;
+    }
+
+    public BigDecimal getHeightInches() {
+        return heightInches;
+    }
+
+    public void setHeightInches(BigDecimal heightInches) {
+        this.heightInches = heightInches;
     }
 
     public LocalDateTime getCreatedAt() {

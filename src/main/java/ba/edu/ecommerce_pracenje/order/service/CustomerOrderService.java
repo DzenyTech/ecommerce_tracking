@@ -9,6 +9,7 @@ import ba.edu.ecommerce_pracenje.order.entity.CustomerOrder;
 import ba.edu.ecommerce_pracenje.order.entity.OrderItem;
 import ba.edu.ecommerce_pracenje.order.repository.CustomerOrderRepository;
 import ba.edu.ecommerce_pracenje.order.repository.OrderItemRepository;
+import ba.edu.ecommerce_pracenje.notification.service.AdminNotificationService;
 import ba.edu.ecommerce_pracenje.product.entity.Product;
 import ba.edu.ecommerce_pracenje.product.repository.ProductRepository;
 import jakarta.persistence.EntityManager;
@@ -29,37 +30,70 @@ public class CustomerOrderService {
     private final OrderItemRepository orderItemRepository;
     private final CustomerRepository customerRepository;
     private final ProductRepository productRepository;
+    private final AdminNotificationService notifications;
 
     public CustomerOrderService(
             CustomerOrderRepository orderRepository,
             OrderItemRepository orderItemRepository,
             CustomerRepository customerRepository,
-            ProductRepository productRepository) {
+            ProductRepository productRepository,
+            AdminNotificationService notifications) {
 
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.customerRepository = customerRepository;
         this.productRepository = productRepository;
+        this.notifications = notifications;
     }
     @PersistenceContext
     private EntityManager entityManager;
     @Transactional
     public OrderResponse createOrder(CreateOrderRequest request) {
+        return createOrder(request, request.getCustomerId(), false);
+    }
 
-        Customer customer = customerRepository.findById(request.getCustomerId())
+    @Transactional
+    public OrderResponse createOrder(CreateOrderRequest request, Long customerId, boolean requireParcel) {
+        if (customerId == null) {
+            throw new IllegalArgumentException("A customer account is required to create an order.");
+        }
+        if (requireParcel && (request.getWeightOunces() == null
+                || request.getLengthInches() == null
+                || request.getWidthInches() == null
+                || request.getHeightInches() == null)) {
+            throw new IllegalArgumentException("Weight and all package dimensions are required.");
+        }
+
+        Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Customer not found"));
 
         CustomerOrder order = new CustomerOrder();
 
         order.setCustomer(customer);
-        order.setStatus("CREATED");
+        order.setStatus("PENDING");
 
         order.setShippingName(request.getShippingName());
+        order.setShippingPhone(request.getShippingPhone() == null || request.getShippingPhone().isBlank()
+                ? customer.getPhone()
+                : request.getShippingPhone().trim());
         order.setShippingStreet(request.getShippingStreet());
         order.setShippingCity(request.getShippingCity());
-        order.setShippingPostalCode(request.getShippingPostalCode());
-        order.setShippingCountry(request.getShippingCountry());
+        String shippingCountry = request.getShippingCountry() == null
+                || request.getShippingCountry().isBlank()
+                ? "BA"
+                : request.getShippingCountry().trim().toUpperCase(java.util.Locale.ROOT);
+        order.setShippingState("BA".equals(shippingCountry) ? null : request.getShippingState());
+        String postalCode = request.getShippingPostalCode().trim();
+        if ("BA".equals(shippingCountry) && !postalCode.matches("\\d{5}")) {
+            throw new IllegalArgumentException("Bosnia and Herzegovina postal codes must contain five digits.");
+        }
+        order.setShippingPostalCode(postalCode);
+        order.setShippingCountry(shippingCountry);
+        order.setWeightOunces(request.getWeightOunces());
+        order.setLengthInches(request.getLengthInches());
+        order.setWidthInches(request.getWidthInches());
+        order.setHeightInches(request.getHeightInches());
 
         BigDecimal totalAmount = BigDecimal.ZERO;
 
@@ -111,6 +145,12 @@ public class CustomerOrderService {
         orderRepository.flush();
 
         entityManager.refresh(savedOrder);
+        notifications.create(
+                "New order received",
+                "Order #" + savedOrder.getId() + " was placed by " + customer.getFirstName() + " "
+                        + customer.getLastName() + ".",
+                "ORDER",
+                savedOrder.getId());
 
         return mapToResponse(savedOrder, orderItems);
     }
@@ -127,6 +167,13 @@ public class CustomerOrderService {
     }
 
     @Transactional(readOnly = true)
+    public List<OrderResponse> getOrdersForCustomer(Long customerId) {
+        return orderRepository.findByCustomer_IdOrderByCreatedAtDesc(customerId).stream()
+                .map(order -> mapToResponse(order, orderItemRepository.findByOrder_Id(order.getId())))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public OrderResponse getOrderById(Long id) {
 
         CustomerOrder order = orderRepository.findById(id)
@@ -136,6 +183,18 @@ public class CustomerOrderService {
         List<OrderItem> items = orderItemRepository.findByOrder_Id(id);
 
         return mapToResponse(order, items);
+    }
+
+    @Transactional(readOnly = true)
+    public OrderResponse getOrderByIdForCustomer(Long id, Long customerId) {
+        CustomerOrder order = orderRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Order not found"));
+        if (!order.getCustomer().getId().equals(customerId)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN,
+                    "You can only view your own orders.");
+        }
+        return mapToResponse(order, orderItemRepository.findByOrder_Id(id));
     }
 
     private OrderResponse mapToResponse(
@@ -161,13 +220,20 @@ public class CustomerOrderService {
         return new OrderResponse(
                 order.getId(),
                 order.getCustomer().getId(),
+                order.getCustomer().getFirstName() + " " + order.getCustomer().getLastName(),
                 order.getStatus(),
                 order.getTotalAmount(),
                 order.getShippingName(),
+                order.getShippingPhone(),
                 order.getShippingStreet(),
                 order.getShippingCity(),
+                order.getShippingState(),
                 order.getShippingPostalCode(),
                 order.getShippingCountry(),
+                order.getWeightOunces(),
+                order.getLengthInches(),
+                order.getWidthInches(),
+                order.getHeightInches(),
                 order.getCreatedAt(),
                 itemResponses
         );

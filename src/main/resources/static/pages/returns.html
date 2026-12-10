@@ -1,724 +1,211 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>EasyShip | Returns</title>
-
+    <title>ShopShip | Returns</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/returns-admin.css">
     <link rel="stylesheet" href="../css/returns.css">
+    <link rel="stylesheet" href="../css/shell.css">
 </head>
-
-<body>
-
+<body data-role="ADMIN">
 <nav class="navbar">
-
-    <a href="home.html" class="logo">
-        <img src="../images/easypostlogo.png" alt="EasyShip logo">
+    <a href="dashboard.html" class="logo">
+        <img src="../images/easypostlogo.png" alt="ShopShip logo">
     </a>
-
-    <div class="nav-links">
-        <a href="home.html" class="nav-link">Home</a>
-        <a href="home.html#dashboard" class="nav-link">Dashboard</a>
-        <a href="orders.html" class="nav-link">Orders</a>
-        <a href="shipments.html" class="nav-link">Shipments</a>
-        <a href="returns.html" class="nav-link active">Returns</a>
-    </div>
-
-    <div class="nav-profile">
-        <div class="profile-icon">A</div>
-        <span>Admin</span>
-    </div>
-
+    <div class="nav-links"></div>
 </nav>
 
 <section class="returns-hero">
-
     <div class="returns-hero-content">
-
-        <span class="returns-hero-tag">
-            <span></span>
-            RETURNS MANAGEMENT
-        </span>
-
-        <h1>
-            Returns made
-            <span>simple.</span>
-        </h1>
-
-        <p>
-            Handle return shipments with ease. Create return labels,
-            manage requests and follow packages on their way back.
-        </p>
-
-        <a href="#create-return" class="returns-hero-button">
-            Start a Return
-            <span>→</span>
-        </a>
-
+        <div class="returns-hero-tag"><span></span>RETURN OPERATIONS</div>
+        <h1>Customer returns<br><span>made simple.</span></h1>
+        <p>Review return requests, check the available return options and keep every label and shipment organized in one place.</p>
+        <a href="#returnRequests" class="returns-hero-button">View return requests <span aria-hidden="true">→</span></a>
         <div class="hero-note">
-            <span class="hero-note-icon">↩</span>
-            <span>Simple process. Complete visibility.</span>
+            <span class="hero-note-icon" aria-hidden="true">✓</span>
+            <span>Review each request before preparing its return label.</span>
         </div>
-
     </div>
-
-    <div class="returns-hero-art">
-
+    <div class="returns-hero-art" aria-hidden="true">
         <div class="art-circle art-circle-one"></div>
         <div class="art-circle art-circle-two"></div>
-
         <div class="art-route route-one"></div>
         <div class="art-route route-two"></div>
-
         <div class="return-box">
-
             <div class="return-box-top"></div>
-
-            <div class="return-box-front">
-
-                <div class="return-box-tape"></div>
-
-                <div class="return-box-label">
-                    <span>EASYSHIP</span>
-                    <div class="return-barcode"></div>
-                    <small>RETURN LABEL</small>
-                </div>
-
-            </div>
-
+            <div class="return-box-front"></div>
             <div class="return-box-side"></div>
-
-        </div>
-
-        <div class="return-sticker">
-            <span>↶</span>
-        </div>
-
-        <div class="art-floating-card">
-            <div class="floating-card-icon">✓</div>
-            <div>
-                <strong>Easy Returns</strong>
-                <small>Track every step</small>
+            <div class="return-box-tape"></div>
+            <div class="return-box-label">
+                <span>RETURN</span>
+                <small>SHOPSHIP</small>
+                <div class="return-barcode"></div>
             </div>
         </div>
-
-        <div class="art-small-label">
-            RETURN
+        <div class="return-sticker">↩</div>
+        <div class="art-floating-card">
+            <span class="floating-card-icon">✓</span>
+            <div><strong>Return reviewed</strong><small>Ready for next step</small></div>
         </div>
-
+        <div class="art-small-label">RETURN FLOW</div>
     </div>
-
 </section>
 
 <main class="returns-content">
+    <p id="returnsMessage" class="returns-message" role="status" hidden></p>
 
     <section class="return-process-section">
-
         <div class="returns-section-heading">
             <div>
-                <span class="section-tag">HOW IT WORKS</span>
-                <h2>A simple return process</h2>
-                <p>Everything you need to manage a return in three simple steps.</p>
+                <span class="section-tag">RETURN OVERVIEW</span>
+                <h2>Return requests at a glance</h2>
+                <p>Track requests from review through label creation.</p>
             </div>
         </div>
-
-        <div class="process-grid">
-
-            <div class="process-card">
-
-                <div class="process-card-top">
-                    <div class="process-icon process-icon-blue">01</div>
-                    <span class="process-arrow">↗</span>
-                </div>
-
-                <h3>Select Shipment</h3>
-
-                <p>
-                    Choose the original shipment that needs to be returned.
-                </p>
-
+        <div class="process-grid return-status-grid">
+            <article class="process-card return-status-card">
+                <div class="process-card-top"><span class="process-icon process-icon-blue">!</span><span class="process-arrow">↗</span></div>
+                <h3>Requests to review</h3>
+                <strong id="requestedCount">—</strong>
                 <div class="process-line process-line-blue"></div>
-
-            </div>
-
-            <div class="process-card">
-
-                <div class="process-card-top">
-                    <div class="process-icon process-icon-purple">02</div>
-                    <span class="process-arrow">↗</span>
-                </div>
-
-                <h3>Create Return Label</h3>
-
-                <p>
-                    Generate a return shipment and prepare its shipping label.
-                </p>
-
+            </article>
+            <article class="process-card return-status-card">
+                <div class="process-card-top"><span class="process-icon process-icon-purple">✓</span><span class="process-arrow">↗</span></div>
+                <h3>Approved</h3>
+                <strong id="approvedCount">—</strong>
                 <div class="process-line process-line-purple"></div>
-
-            </div>
-
-            <div class="process-card">
-
-                <div class="process-card-top">
-                    <div class="process-icon process-icon-green">03</div>
-                    <span class="process-arrow">↗</span>
-                </div>
-
-                <h3>Track Return</h3>
-
-                <p>
-                    Monitor the return shipment until it reaches its destination.
-                </p>
-
+            </article>
+            <article class="process-card return-status-card">
+                <div class="process-card-top"><span class="process-icon process-icon-green">↗</span><span class="process-arrow">↗</span></div>
+                <h3>Labels generated</h3>
+                <strong id="labelsCount">—</strong>
                 <div class="process-line process-line-green"></div>
-
-            </div>
-
+            </article>
+            <article class="process-card return-status-card">
+                <div class="process-card-top"><span class="process-icon process-icon-blue">×</span><span class="process-arrow">↗</span></div>
+                <h3>Rejected</h3>
+                <strong id="rejectedCount">—</strong>
+                <div class="process-line process-line-blue"></div>
+            </article>
         </div>
-
     </section>
 
-    <section class="create-return-section" id="create-return">
-
+    <section class="create-return-section">
         <div class="returns-section-heading">
             <div>
-                <span class="section-tag">GET STARTED</span>
-                <h2>Create a Return</h2>
-                <p>Start a return for one of your existing shipments.</p>
+                <span class="section-tag">ADMIN APPROVAL</span>
+                <h2>Review customer requests</h2>
+                <p>Customers submit return requests from their portal; administrators review and approve them here.</p>
             </div>
-
-            <div class="create-section-icon">↩</div>
         </div>
-
         <div class="create-return-layout">
-
-            <div class="return-form-card">
-
+            <section class="return-form-card">
                 <div class="form-card-heading">
-
-                    <div class="form-heading-icon">📦</div>
-
+                    <div class="form-heading-icon" aria-hidden="true">↩</div>
                     <div>
-                        <h3>Return Details</h3>
-                        <p>Provide the details for your return shipment.</p>
+                        <h3>One-click label generation</h3>
+                        <p>Approving a pending request creates the return shipment and purchases the lowest available rate.</p>
                     </div>
-
                 </div>
-
-                <form class="return-form">
-
-                    <div class="return-form-group">
-
-                        <label for="original-shipment">
-                            Original Shipment
-                        </label>
-
-                        <select id="original-shipment" name="shipmentId">
-                            <option value="">Select an original shipment</option>
-                        </select>
-
-                        <small>
-                            Select the shipment you want to return.
-                        </small>
-
-                    </div>
-
-                    <div class="return-form-group">
-
-                        <label for="return-reason">
-                            Return Reason
-                        </label>
-
-                        <select id="return-reason" name="reason">
-
-                            <option value="">Select a return reason</option>
-                            <option value="damaged">Damaged item</option>
-                            <option value="wrong-item">Wrong item received</option>
-                            <option value="unwanted">No longer needed</option>
-                            <option value="other">Other</option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="return-form-group">
-
-                        <label for="return-notes">
-                            Additional Notes
-                            <span class="optional-label">OPTIONAL</span>
-                        </label>
-
-                        <textarea
-                                id="return-notes"
-                                name="notes"
-                                rows="3"
-                                placeholder="Add any additional information about this return..."
-                        ></textarea>
-
-                    </div>
-
-                    <div class="form-bottom">
-
-                        <span class="form-security-note">
-                            <span>ⓘ</span>
-                            Return label will be generated after confirmation.
-                        </span>
-
-                        <button type="button" class="submit-return-button" disabled>
-                            Create Return
-                            <span>→</span>
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </div>
-
+                <div class="form-bottom">
+                    <p class="form-security-note"><span>✓</span>The customer’s original order dimensions are reused for the return.</p>
+                    <span class="returns-table-label">REVIEW → APPROVE → LABEL</span>
+                </div>
+            </section>
             <aside class="return-guidelines-card">
-
-                <div class="guidelines-icon">✦</div>
-
-                <span class="guidelines-tag">BEFORE YOU START</span>
-
-                <h3>Things to know about returns</h3>
-
-                <p>
-                    Make sure you have the original shipment details
-                    before creating a return.
-                </p>
-
+                <div class="guidelines-icon" aria-hidden="true">↩</div>
+                <span class="guidelines-tag">14-DAY RETURN WINDOW</span>
+                <h3>Requests are validated by the backend.</h3>
+                <p>The customer can submit a request only within 14 days of the recorded delivery date.</p>
                 <div class="guideline-item">
-                    <div class="guideline-check">✓</div>
-                    <div>
-                        <strong>Original shipment</strong>
-                        <span>Choose an existing shipment from your records.</span>
-                    </div>
+                    <span class="guideline-check">✓</span>
+                    <div><strong>Review the customer’s reason</strong><span>Order, original shipment, reason and notes appear in the request row.</span></div>
                 </div>
-
                 <div class="guideline-item">
-                    <div class="guideline-check">✓</div>
-                    <div>
-                        <strong>Return details</strong>
-                        <span>Provide a reason to help organize the request.</span>
-                    </div>
+                    <span class="guideline-check">✓</span>
+                    <div><strong>Approve to generate the label</strong><span>The tracking number and label link appear after a successful purchase.</span></div>
                 </div>
-
-                <div class="guideline-item">
-                    <div class="guideline-check">✓</div>
-                    <div>
-                        <strong>Tracking information</strong>
-                        <span>Use the return tracking number to follow its progress.</span>
-                    </div>
-                </div>
-
                 <div class="guidelines-bottom">
-                    <span>?</span>
-                    <div>
-                        <strong>Need assistance?</strong>
-                        <a href="mailto:support@easyship.com">Contact support →</a>
-                    </div>
+                    <span>i</span>
+                    <div><strong>Need help?</strong><a href="orders.html">Review the related order →</a></div>
                 </div>
-
             </aside>
-
         </div>
-
     </section>
 
-    <section class="recent-returns-section">
-
+    <section class="recent-returns-section" id="returnRequests">
         <div class="returns-section-heading">
-
             <div>
-                <span class="section-tag">RETURN ACTIVITY</span>
-                <h2>Recent Returns</h2>
-                <p>Keep an eye on your return shipments and their current status.</p>
+                <span class="section-tag">CUSTOMER RETURNS</span>
+                <h2>Return request list</h2>
+                <p>Approve a pending request to generate and purchase its return label.</p>
             </div>
-
-            <a href="#create-return" class="new-return-link">
-                + New Return
-            </a>
-
+            <button type="button" class="returns-refresh-button" id="refreshReturns">Refresh</button>
         </div>
-
         <div class="recent-returns-card">
-
             <div class="returns-table-top">
-
-                <div>
-                    <h3>Return Shipments</h3>
-                    <p>Your return shipment history.</p>
-                </div>
-
-                <span class="returns-table-label">
-                    ALL RETURNS
-                </span>
-
+                <div><h3>Return requests</h3><p id="returnsCount">Loading requests…</p></div>
+                <span class="returns-table-label">ALL REQUESTS</span>
             </div>
-
             <div class="returns-table-scroll">
-
-                <table class="returns-table">
-
+                <table class="returns-table returns-admin-table">
                     <thead>
                     <tr>
-                        <th>RETURN ID</th>
-                        <th>ORIGINAL SHIPMENT</th>
-                        <th>CARRIER</th>
-                        <th>TRACKING NUMBER</th>
-                        <th>STATUS</th>
-                        <th>ACTION</th>
+                        <th>Request</th>
+                        <th>Order / shipment</th>
+                        <th>Requested</th>
+                        <th>Reason and notes</th>
+                        <th>Status</th>
+                        <th>Tracking</th>
+                        <th>Actions</th>
                     </tr>
                     </thead>
-
-                    <tbody>
-                    <tr>
-                        <td>
-                            <strong class="return-id">RET-001</strong>
-                        </td>
-
-                        <td>SHP-1024</td>
-
-                        <td>
-                            <span class="return-carrier">UPS</span>
-                        </td>
-
-                        <td>
-                            <strong class="return-tracking">1Z999AA10123456784</strong>
-                        </td>
-
-                        <td>
-                            <span class="return-status in-transit">In Transit</span>
-                        </td>
-
-                        <td>
-                            <button
-                                    type="button"
-                                    class="return-view-btn"
-                                    onclick="openReturnModal()">
-                                View Details
-                            </button>
-                        </td>
-                    </tr>
+                    <tbody id="returnRequestsBody">
+                    <tr><td colspan="7">Loading requests…</td></tr>
                     </tbody>
-
                 </table>
-
             </div>
-
-            <div class="returns-empty-state" style="display: none;">
-                <div class="empty-state-illustration">
+            <div id="returnsEmpty" class="returns-empty-state" hidden>
+                <div class="empty-state-illustration" aria-hidden="true">
                     <div class="empty-circle"></div>
                     <div class="empty-package">📦</div>
-                    <div class="empty-return-arrow">↶</div>
+                    <div class="empty-return-arrow">↩</div>
                 </div>
-
-                <h3>No return shipments yet</h3>
-
-                <p>
-                    Your return shipments will appear here once you create
-                    your first return.
-                </p>
-
-                <a href="#create-return" class="empty-return-button">
-                    Create Your First Return
-                    <span>→</span>
-                </a>
+                <h3>No customer return requests have been submitted.</h3>
+                <p>New requests from customers will appear here as soon as they are submitted.</p>
+                <a class="empty-return-button" href="orders.html">View orders <span aria-hidden="true">→</span></a>
             </div>
-
         </div>
-
     </section>
-
-    <section class="returns-feature-banner">
-
-        <div class="feature-banner-content">
-
-            <span class="feature-banner-tag">EASYSHIP RETURNS</span>
-
-            <h2>
-                Every return.
-                <span>One place.</span>
-            </h2>
-
-            <p>
-                Keep your return shipments organized, stay informed
-                about their progress and manage the entire process
-                from one simple workspace.
-            </p>
-
-            <a href="#create-return" class="feature-banner-button">
-                Manage Returns
-                <span>→</span>
-            </a>
-
-        </div>
-
-        <div class="feature-banner-visual">
-
-            <div class="feature-ring feature-ring-one"></div>
-            <div class="feature-ring feature-ring-two"></div>
-
-            <div class="feature-route">
-                <span class="route-point"></span>
-                <span class="route-dash"></span>
-                <span class="route-point"></span>
-            </div>
-
-            <div class="feature-package">
-                <div class="feature-package-top"></div>
-                <div class="feature-package-front">
-                    <span>ES</span>
-                </div>
-                <div class="feature-package-side"></div>
-            </div>
-
-            <div class="feature-check">✓</div>
-
-        </div>
-
-    </section>
-
 </main>
 
 <footer class="footer">
-
     <div class="footer-content">
-
         <div class="footer-brand">
-
-            <h2>Easy<span>Post</span></h2>
-
-            <p>
-                Simplifying shipping management.
-                Manage orders, track shipments and
-                keep everything organized in one place.
-            </p>
-
+            <h2>Shop<span>Ship</span></h2>
+            <p>Simplifying shipping management. Manage orders, track shipments and keep everything organized in one place.</p>
         </div>
-
         <div class="footer-links">
-
             <h3>Quick Links</h3>
-
-            <a href="home.html">Home</a>
-            <a href="home.html#dashboard">Dashboard</a>
+            <a href="dashboard.html">Dashboard</a>
             <a href="orders.html">Orders</a>
             <a href="shipments.html">Shipments</a>
             <a href="returns.html">Returns</a>
-
         </div>
-
         <div class="footer-contact">
-
-            <h3>Contact & Support</h3>
-
-            <p>Need help managing your shipments?</p>
-
-            <a href="mailto:support@easyship.com">
-                support@easyship.com
-            </a>
-
+            <h3>Contact &amp; Support</h3>
+            <p>Contact your ShopShip administrator for help.</p>
         </div>
-
     </div>
-
     <div class="footer-bottom">
-
-        <p>© 2026 EasyShip. All rights reserved.</p>
-
+        <p>© 2026 ShopShip. All rights reserved.</p>
         <span>Shipping made simple.</span>
-
     </div>
-
 </footer>
 
-<div class="shipment-modal-overlay" id="returnModal">
-
-    <div class="shipment-modal">
-
-        <div class="shipment-modal-header">
-            <div>
-                <span class="modal-header-tag">RETURN INFORMATION</span>
-                <h2>Return Details</h2>
-                <p>View return shipment information and tracking history.</p>
-            </div>
-
-            <button
-                    type="button"
-                    class="shipment-modal-close"
-                    onclick="closeReturnModal()">
-                &times;
-            </button>
-        </div>
-
-        <div class="modal-shipment-summary">
-
-            <div class="modal-summary-icon">↩</div>
-
-            <div class="modal-summary-info">
-                <span>RETURN ID</span>
-                <h3>RET-001</h3>
-                <p>Original Shipment: SHP-1024</p>
-            </div>
-
-            <span class="return-status in-transit">In Transit</span>
-
-        </div>
-
-        <div class="modal-details-grid">
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">Carrier</span>
-                <strong>UPS</strong>
-            </div>
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">Tracking Number</span>
-                <strong>1Z999AA10123456784</strong>
-            </div>
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">Return Reason</span>
-                <strong>Damaged item</strong>
-            </div>
-
-            <div class="modal-detail-card">
-                <span class="modal-detail-label">Created Date</span>
-                <strong>December 2, 2026</strong>
-            </div>
-
-        </div>
-
-        <div class="modal-address-section">
-
-            <h3>Shipment Addresses</h3>
-
-            <div class="modal-address-grid">
-
-                <div class="modal-address-card">
-                    <span class="modal-detail-label">RETURN FROM</span>
-                    <strong>John Smith</strong>
-                    <p>25 Main Street</p>
-                    <p>New York, NY 10001</p>
-                    <p>United States</p>
-                </div>
-
-                <div class="modal-address-card">
-                    <span class="modal-detail-label">RETURN TO</span>
-                    <strong>EasyShip Warehouse</strong>
-                    <p>120 Warehouse Avenue</p>
-                    <p>Newark, NJ 07102</p>
-                    <p>United States</p>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="modal-package-section">
-
-            <h3>Return Information</h3>
-
-            <div class="modal-package-grid">
-
-                <div>
-                    <span class="modal-detail-label">Original Shipment</span>
-                    <strong>SHP-1024</strong>
-                </div>
-
-                <div>
-                    <span class="modal-detail-label">Return Reason</span>
-                    <strong>Damaged item</strong>
-                </div>
-
-                <div>
-                    <span class="modal-detail-label">Additional Notes</span>
-                    <strong>Product arrived damaged.</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="modal-tracking-section">
-
-            <div class="modal-timeline">
-
-                <div class="timeline-item completed">
-                    <div class="timeline-marker">✓</div>
-
-                    <div class="timeline-content">
-                        <strong>Return Label Created</strong>
-                        <span>December 2, 2026 · 09:30 AM</span>
-                        <p>Return shipping label was created.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item completed">
-                    <div class="timeline-marker">✓</div>
-
-                    <div class="timeline-content">
-                        <strong>Package Picked Up</strong>
-                        <span>December 2, 2026 · 02:15 PM</span>
-                        <p>The carrier picked up the return package.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item active">
-                    <div class="timeline-marker">↗</div>
-
-                    <div class="timeline-content">
-                        <strong>In Transit</strong>
-                        <span>December 3, 2026 · 10:20 AM</span>
-                        <p>The return package is on its way to the destination.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item upcoming">
-                    <div class="timeline-marker">4</div>
-
-                    <div class="timeline-content">
-                        <strong>Out for Delivery</strong>
-                        <span>Awaiting update</span>
-                        <p>The package will be delivered to the return address.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item upcoming">
-                    <div class="timeline-marker">5</div>
-
-                    <div class="timeline-content">
-                        <strong>Delivered</strong>
-                        <span>Awaiting update</span>
-                        <p>The return package will reach its destination.</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="shipment-modal-footer">
-            <span>RETURN ID: RET-001</span>
-
-            <button
-                    type="button"
-                    onclick="closeReturnModal()">
-                Close
-            </button>
-        </div>
-
-    </div>
-
-</div>
-
+<script src="../js/app.js"></script>
 <script src="../js/returns.js"></script>
 </body>
 </html>

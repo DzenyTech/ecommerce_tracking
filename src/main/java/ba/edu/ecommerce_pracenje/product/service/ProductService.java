@@ -58,6 +58,10 @@ public class ProductService {
         product.setName(request.getName());
         product.setDescription(request.getDescription());
         product.setPrice(request.getPrice());
+        product.setDefaultWeightOunces(request.getDefaultWeightOunces());
+        product.setDefaultLengthInches(request.getDefaultLengthInches());
+        product.setDefaultWidthInches(request.getDefaultWidthInches());
+        product.setDefaultHeightInches(request.getDefaultHeightInches());
         product.setIsActive(request.getIsActive() != null
                 ? request.getIsActive() : true);
 
@@ -84,6 +88,10 @@ public class ProductService {
                 product.getName(),
                 product.getDescription(),
                 product.getPrice(),
+                product.getDefaultWeightOunces(),
+                product.getDefaultLengthInches(),
+                product.getDefaultWidthInches(),
+                product.getDefaultHeightInches(),
                 product.getIsActive(),
                 product.getCreatedAt()
         );

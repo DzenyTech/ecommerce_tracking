@@ -97,8 +97,13 @@ CREATE TABLE `orders` (
   `shipping_phone` varchar(30) DEFAULT NULL,
   `shipping_street` varchar(150) NOT NULL,
   `shipping_city` varchar(100) NOT NULL,
+  `shipping_state` varchar(50) DEFAULT NULL,
   `shipping_postal_code` varchar(20) NOT NULL,
   `shipping_country` varchar(100) NOT NULL,
+  `weight_oz` decimal(10,2) DEFAULT NULL,
+  `length_in` decimal(10,2) DEFAULT NULL,
+  `width_in` decimal(10,2) DEFAULT NULL,
+  `height_in` decimal(10,2) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -120,6 +125,10 @@ CREATE TABLE `products` (
   `name` varchar(150) NOT NULL,
   `description` text,
   `price` decimal(10,2) NOT NULL,
+  `default_weight_oz` decimal(10,2) DEFAULT NULL,
+  `default_length_in` decimal(10,2) DEFAULT NULL,
+  `default_width_in` decimal(10,2) DEFAULT NULL,
+  `default_height_in` decimal(10,2) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -137,16 +146,24 @@ DROP TABLE IF EXISTS `return_requests`;
 CREATE TABLE `return_requests` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `order_id` bigint NOT NULL,
+  `shipment_id` bigint DEFAULT NULL,
+  `customer_id` bigint DEFAULT NULL,
   `return_shipment_id` bigint DEFAULT NULL,
   `reason` text NOT NULL,
-  `status` varchar(30) NOT NULL DEFAULT 'PENDING',
+  `notes` text DEFAULT NULL,
+  `status` varchar(30) NOT NULL DEFAULT 'REQUESTED',
   `requested_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `processed_at` datetime DEFAULT NULL,
+  `delivered_at` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `return_shipment_id` (`return_shipment_id`),
   KEY `fk_return_requests_orders` (`order_id`),
+  KEY `fk_return_requests_original_shipments` (`shipment_id`),
+  KEY `fk_return_requests_customers` (`customer_id`),
   CONSTRAINT `fk_return_requests_orders` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `fk_return_requests_shipments` FOREIGN KEY (`return_shipment_id`) REFERENCES `shipments` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `fk_return_requests_shipments` FOREIGN KEY (`return_shipment_id`) REFERENCES `shipments` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_return_requests_original_shipments` FOREIGN KEY (`shipment_id`) REFERENCES `shipments` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_return_requests_customers` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -224,6 +241,44 @@ CREATE TABLE `webhook_events` (
   UNIQUE KEY `easypost_event_id` (`easypost_event_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE `users` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `full_name` varchar(200) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `password` varchar(100) NOT NULL,
+  `role` varchar(20) NOT NULL,
+  `customer_id` bigint DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_users_email` (`email`),
+  UNIQUE KEY `uq_users_customer` (`customer_id`),
+  CONSTRAINT `fk_users_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `chk_users_role` CHECK (`role` IN ('ADMIN', 'USER'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Table structure for table `notifications`
+--
+
+DROP TABLE IF EXISTS `notifications`;
+CREATE TABLE `notifications` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) NOT NULL,
+  `message` text NOT NULL,
+  `type` varchar(40) NOT NULL,
+  `order_id` bigint DEFAULT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_notifications_created_at` (`created_at`),
+  KEY `idx_notifications_order` (`order_id`),
+  CONSTRAINT `fk_notifications_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopShip | Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/shell.css">
+</head>
+<body data-role="ADMIN">
+<nav class="navbar">
+    <a href="dashboard.html" class="logo">
+        <img src="../images/easypostlogo.png" alt="ShopShip logo">
+    </a>
+    <div class="nav-links"></div>
+</nav>
+
+<section class="hero-image">
+    <div class="hero-content">
+        <h1>Shipping made<br><span>simple.</span></h1>
+        <p>Manage your orders, track shipments and simplify your entire shipping process with ShopShip.</p>
+        <a href="orders.html" class="hero-button">View Orders</a>
+    </div>
+    <img src="../images/easybanner.png" alt="Shipping parcels on their way">
+</section>
+
+<section class="stats-container" aria-label="ShopShip overview">
+    <article class="stat-card blue-card">
+        <div class="stat-icon"><img src="../images/shopping-bag.png" alt=""></div>
+        <div class="stat-info">
+            <h3>Total Orders</h3>
+            <h2 id="statTotalOrders">—</h2>
+            <p>Manage and review all customer orders.</p>
+        </div>
+        <div class="stat-arrow" aria-hidden="true">→</div>
+    </article>
+    <article class="stat-card purple-card">
+        <div class="stat-icon"><img src="../images/shopping-bag.png" alt=""></div>
+        <div class="stat-info">
+            <h3>Active Shipments</h3>
+            <h2 id="statTransit">—</h2>
+            <p>Monitor shipments and delivery status.</p>
+        </div>
+        <div class="stat-arrow" aria-hidden="true">→</div>
+    </article>
+    <article class="stat-card green-card">
+        <div class="stat-icon"><img src="../images/remove.png" alt=""></div>
+        <div class="stat-info">
+            <h3>Return Requests</h3>
+            <h2 id="statReturns">—</h2>
+            <p>Review and manage customer returns.</p>
+        </div>
+        <div class="stat-arrow" aria-hidden="true">→</div>
+    </article>
+</section>
+
+<main class="dashboard-content" id="dashboard">
+    <p id="dashboardMessage" class="dashboard-message" role="status" hidden></p>
+    <section class="orders-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">ORDERS MANAGEMENT</span>
+                <h2>Recent Orders</h2>
+                <p>Keep track of your latest customer orders.</p>
+            </div>
+            <a href="orders.html" class="view-all-btn">View All Orders →</a>
+        </div>
+        <div class="orders-table-wrapper">
+            <table class="orders-table">
+                <thead>
+                <tr>
+                    <th>ORDER ID</th>
+                    <th>CUSTOMER</th>
+                    <th>DATE</th>
+                    <th>DESTINATION</th>
+                    <th>STATUS</th>
+                </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                <tr><td colspan="5">Loading orders…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="dashboard-bottom">
+        <section class="shipment-card">
+            <div class="shipment-card-header">
+                <div>
+                    <span class="dark-card-tag">PERFORMANCE</span>
+                    <h2>Shipment Overview</h2>
+                    <p>Your shipment statistics at a glance.</p>
+                </div>
+                <div class="shipment-header-icon">
+                    <img src="../images/shopping-bag.png" alt="">
+                </div>
+            </div>
+            <div class="shipment-main-number">
+                <h1 id="statTotalShipments">—</h1>
+                <span>Total Shipments</span>
+            </div>
+            <div class="shipment-progress" role="img" aria-label="Shipment status proportions">
+                <div class="progress-segment delivered-segment" id="shipmentDeliveredSegment"></div>
+                <div class="progress-segment transit-segment" id="shipmentTransitSegment"></div>
+                <div class="progress-segment pending-segment" id="shipmentPendingSegment"></div>
+            </div>
+            <div class="shipment-legend">
+                <div class="legend-item">
+                    <span class="legend-dot delivered-dot"></span>
+                    <div><strong id="shipmentDelivered">—</strong><p>Delivered</p></div>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot transit-dot"></span>
+                    <div><strong id="shipmentTransit">—</strong><p>In Transit</p></div>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot pending-dot"></span>
+                    <div><strong id="shipmentPending">—</strong><p>Pending</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card">
+            <div class="activity-heading">
+                <div>
+                    <span class="section-tag">SYSTEM UPDATES</span>
+                    <h2>Recent Activity</h2>
+                    <p>What's happening in ShopShip.</p>
+                </div>
+                <div class="activity-heading-icon" aria-hidden="true">↗</div>
+            </div>
+            <p id="activityMessage" class="activity-message" role="status" hidden></p>
+            <div class="activity-timeline" id="recentActivity" aria-live="polite">
+                <p class="activity-empty">Loading activity…</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h2>Shop<span>Ship</span></h2>
+            <p>Simplifying shipping management. Manage orders, track shipments and keep everything organized in one place.</p>
+        </div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="orders.html">Orders</a>
+            <a href="shipments.html">Shipments</a>
+            <a href="returns.html">Returns</a>
+        </div>
+        <div class="footer-contact">
+            <h3>Contact &amp; Support</h3>
+            <p>Contact your ShopShip administrator for help.</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 ShopShip. All rights reserved.</p>
+        <span>Shipping made simple.</span>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

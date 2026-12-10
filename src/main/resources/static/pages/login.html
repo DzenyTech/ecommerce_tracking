@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopShip | Sign in</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/shell.css">
+</head>
+<body class="login-page">
+<main class="login-layout">
+    <section class="login-brand-panel">
+        <a class="login-brand" href="login.html"><img src="../images/easypostlogo.png" alt="ShopShip logo"></a>
+        <div class="login-brand-copy">
+            <span class="login-eyebrow">SHOPSHIP WORKSPACE</span>
+            <h1>Shipping operations, <span>in one place.</span></h1>
+            <p>Manage orders, compare delivery rates and keep every shipment visible from dispatch to delivery.</p>
+        </div>
+        <div class="login-brand-footer">Secure workspace for your store team and customers.</div>
+    </section>
+    <section class="login-form-panel">
+        <div class="login-card">
+            <div class="login-heading">
+                <span class="login-icon">↗</span>
+                <p class="login-eyebrow">WELCOME BACK</p>
+                <h2>Sign in to ShopShip</h2>
+                <p>Use your account to continue.</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <label for="loginEmail">Email address</label>
+                <input id="loginEmail" name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+                <p id="loginMessage" class="login-message" role="alert" hidden></p>
+                <button class="login-submit" id="loginSubmit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="demo-divider"><span>QUICK DEMO ACCESS</span></div>
+            <div class="demo-buttons">
+                <button type="button" class="demo-button" id="adminDemo">Sign in as Admin</button>
+                <button type="button" class="demo-button secondary" id="userDemo">Sign in as Customer</button>
+            </div>
+            <p class="login-demo-note">Demo accounts are for local project presentation only.</p>
+            <div class="login-preferences">
+                <button type="button" id="loginLanguage">EN | BS</button>
+                <button type="button" id="loginTheme">☾</button>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="../js/app.js"></script>
+<script src="../js/login.js"></script>
+</body>
+</html>
