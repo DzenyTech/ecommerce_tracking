@@ -5,7 +5,7 @@ function dashboardStatus(order, shipment) {
         return {label: "In Transit", className: "transit"};
     }
     if (raw === "PRE_TRANSIT" || raw === "LABEL_CREATED") {
-        return {label: "Label created", className: "pending"};
+        return {label: "Label created", className: "label-created"};
     }
     if (raw === "RETURN_REQUESTED") return {label: "Return requested", className: "return-requested"};
     return {label: "Pending", className: "pending"};

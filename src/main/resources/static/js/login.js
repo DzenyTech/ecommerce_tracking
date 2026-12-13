@@ -21,7 +21,7 @@ async function submitLogin(email, password) {
         loginMessage.textContent = ShopShip.t(error.message);
         loginMessage.hidden = false;
         loginSubmit.disabled = false;
-        loginSubmit.textContent = `${ShopShip.t("Sign in")} →`;
+        loginSubmit.textContent = ShopShip.t("Sign in");
     }
 }
 

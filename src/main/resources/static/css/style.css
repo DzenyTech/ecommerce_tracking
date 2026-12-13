@@ -45,8 +45,8 @@ body {
     gap: 32px;
     height: 100%;
 
-    margin: 0 auto;
-    transform: translateX(-30px);
+    margin: 0 auto 0 34px;
+    transform: none;
 }
 
 .nav-link {
@@ -441,6 +441,11 @@ body {
 .transit {
     background-color: #e5efff;
     color: #1765c1;
+}
+
+.orders-table .status.label-created {
+    background-color: #eee7ff;
+    color: #7049b8;
 }
 
 .pending {

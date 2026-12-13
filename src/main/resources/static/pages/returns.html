@@ -17,43 +17,16 @@
     <div class="nav-links"></div>
 </nav>
 
-<section class="returns-hero">
-    <div class="returns-hero-content">
-        <div class="returns-hero-tag"><span></span>RETURN OPERATIONS</div>
-        <h1>Customer returns<br><span>made simple.</span></h1>
-        <p>Review return requests, check the available return options and keep every label and shipment organized in one place.</p>
-        <a href="#returnRequests" class="returns-hero-button">View return requests <span aria-hidden="true">→</span></a>
-        <div class="hero-note">
-            <span class="hero-note-icon" aria-hidden="true">✓</span>
-            <span>Review each request before preparing its return label.</span>
-        </div>
-    </div>
-    <div class="returns-hero-art" aria-hidden="true">
-        <div class="art-circle art-circle-one"></div>
-        <div class="art-circle art-circle-two"></div>
-        <div class="art-route route-one"></div>
-        <div class="art-route route-two"></div>
-        <div class="return-box">
-            <div class="return-box-top"></div>
-            <div class="return-box-front"></div>
-            <div class="return-box-side"></div>
-            <div class="return-box-tape"></div>
-            <div class="return-box-label">
-                <span>RETURN</span>
-                <small>SHOPSHIP</small>
-                <div class="return-barcode"></div>
-            </div>
-        </div>
-        <div class="return-sticker">↩</div>
-        <div class="art-floating-card">
-            <span class="floating-card-icon">✓</span>
-            <div><strong>Return reviewed</strong><small>Ready for next step</small></div>
-        </div>
-        <div class="art-small-label">RETURN FLOW</div>
-    </div>
-</section>
-
 <main class="returns-content">
+    <header class="returns-page-heading">
+        <div>
+            <span class="section-tag">OPERATIONS / RETURNS</span>
+            <h1>Return requests</h1>
+            <p>Review customer requests, approve or reject them, and generate return labels.</p>
+        </div>
+        <a href="#returnRequests" class="returns-page-button">View return requests <span aria-hidden="true">→</span></a>
+    </header>
+
     <p id="returnsMessage" class="returns-message" role="status" hidden></p>
 
     <section class="return-process-section">
@@ -105,8 +78,8 @@
                 <div class="form-card-heading">
                     <div class="form-heading-icon" aria-hidden="true">↩</div>
                     <div>
-                        <h3>One-click label generation</h3>
-                        <p>Approving a pending request creates the return shipment and purchases the lowest available rate.</p>
+                        <h3>Choose a return rate</h3>
+                        <p>Approving a request creates the return shipment. Select a rate to purchase its label.</p>
                     </div>
                 </div>
                 <div class="form-bottom">
@@ -142,13 +115,12 @@
                 <h2>Return request list</h2>
                 <p>Approve a pending request to generate and purchase its return label.</p>
             </div>
-            <button type="button" class="returns-refresh-button" id="refreshReturns">Refresh</button>
+            <div class="returns-heading-actions">
+                <span id="returnsCount" class="returns-request-count">Loading requests…</span>
+                <button type="button" class="returns-refresh-button" id="refreshReturns">Refresh</button>
+            </div>
         </div>
         <div class="recent-returns-card">
-            <div class="returns-table-top">
-                <div><h3>Return requests</h3><p id="returnsCount">Loading requests…</p></div>
-                <span class="returns-table-label">ALL REQUESTS</span>
-            </div>
             <div class="returns-table-scroll">
                 <table class="returns-table returns-admin-table">
                     <thead>

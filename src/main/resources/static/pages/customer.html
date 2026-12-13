@@ -27,46 +27,69 @@
     <section class="portal-section order-create-section">
         <div class="portal-section-heading">
             <div><span class="portal-kicker">NEW ORDER</span><h2>Create an order</h2><p>Select a product and enter the parcel and Bosnia and Herzegovina delivery details.</p></div>
+            <div class="portal-heading-decoration" aria-hidden="true">
+                <span><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9"/></svg></span>
+                <i></i>
+            </div>
         </div>
         <form id="customerOrderForm" class="portal-form">
-            <div class="portal-form-grid">
-                <label class="portal-field portal-field-wide">Product
-                    <select id="productSelect" name="productId" required><option value="">Loading products…</option></select>
-                </label>
-                <label class="portal-field">Quantity
-                    <input name="quantity" type="number" min="1" value="1" required>
-                </label>
-                <label class="portal-field">Weight (oz)
-                    <input id="weightOunces" name="weightOunces" type="number" min="0.1" step="0.1" value="16" required>
-                    <small id="weightMetricHint" aria-live="polite">16 oz ≈ 0.5 kg</small>
-                </label>
-                <label class="portal-field">Length (in)
-                    <input name="lengthInches" type="number" min="0.1" step="0.1" value="10" required>
-                </label>
-                <label class="portal-field">Width (in)
-                    <input name="widthInches" type="number" min="0.1" step="0.1" value="8" required>
-                </label>
-                <label class="portal-field">Height (in)
-                    <input name="heightInches" type="number" min="0.1" step="0.1" value="4" required>
-                </label>
-                <label class="portal-field">Recipient name
-                    <input id="shippingName" name="shippingName" autocomplete="name" required>
-                </label>
-                <label class="portal-field">Recipient phone
-                    <input id="shippingPhone" name="shippingPhone" type="tel" autocomplete="tel" placeholder="+387 61 123 456">
-                </label>
-                <label class="portal-field portal-field-wide">Street address
-                    <input name="shippingStreet" autocomplete="street-address" required>
-                </label>
-                <label class="portal-field">City
-                    <input name="shippingCity" required>
-                </label>
-                <label class="portal-field">Postal code
-                    <input name="shippingPostalCode" autocomplete="postal-code" required>
-                </label>
-                <label class="portal-field">Country
-                    <input value="Bosnia and Herzegovina (BA)" readonly aria-label="Country Bosnia and Herzegovina">
-                </label>
+            <div class="portal-form-groups">
+                <section class="portal-form-group" aria-labelledby="productPackageHeading">
+                    <div class="portal-form-group-heading">
+                        <span class="portal-form-step">01</span>
+                        <div><h3 id="productPackageHeading">Product &amp; package</h3><p>Choose the item and confirm its parcel size.</p></div>
+                        <svg class="portal-group-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9"/></svg>
+                    </div>
+                    <div class="portal-form-grid portal-parcel-grid">
+                        <label class="portal-field portal-field-product">Product
+                            <select id="productSelect" name="productId" required><option value="">Loading products…</option></select>
+                        </label>
+                        <label class="portal-field portal-field-quantity">Quantity
+                            <input name="quantity" type="number" min="1" value="1" required>
+                        </label>
+                        <label class="portal-field portal-field-weight">Weight (oz)
+                            <input id="weightOunces" name="weightOunces" type="number" min="0.1" step="0.1" value="16" required>
+                            <small id="weightMetricHint" aria-live="polite">16 oz ≈ 0.5 kg</small>
+                        </label>
+                        <label class="portal-field portal-field-length">Length (in)
+                            <input name="lengthInches" type="number" min="0.1" step="0.1" value="10" required>
+                        </label>
+                        <label class="portal-field portal-field-width">Width (in)
+                            <input name="widthInches" type="number" min="0.1" step="0.1" value="8" required>
+                        </label>
+                        <label class="portal-field portal-field-height">Height (in)
+                            <input name="heightInches" type="number" min="0.1" step="0.1" value="4" required>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="portal-form-group" aria-labelledby="deliveryDetailsHeading">
+                    <div class="portal-form-group-heading">
+                        <span class="portal-form-step">02</span>
+                        <div><h3 id="deliveryDetailsHeading">Delivery details</h3><p>Enter the recipient and destination address.</p></div>
+                        <svg class="portal-group-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+                    </div>
+                    <div class="portal-form-grid portal-delivery-grid">
+                        <label class="portal-field portal-field-recipient">Recipient name
+                            <input id="shippingName" name="shippingName" autocomplete="name" required>
+                        </label>
+                        <label class="portal-field portal-field-phone">Recipient phone
+                            <input id="shippingPhone" name="shippingPhone" type="tel" autocomplete="tel" placeholder="+387 61 123 456">
+                        </label>
+                        <label class="portal-field portal-field-wide portal-field-street">Street address
+                            <input name="shippingStreet" autocomplete="street-address" required>
+                        </label>
+                        <label class="portal-field portal-field-city">City
+                            <input name="shippingCity" required>
+                        </label>
+                        <label class="portal-field portal-field-postal">Postal code
+                            <input name="shippingPostalCode" autocomplete="postal-code" required>
+                        </label>
+                        <label class="portal-field portal-field-country">Country
+                            <input value="Bosnia and Herzegovina (BA)" readonly aria-label="Country Bosnia and Herzegovina">
+                        </label>
+                    </div>
+                </section>
             </div>
             <div class="portal-form-actions">
                 <p>Shipping country is set to Bosnia and Herzegovina (BA).</p>

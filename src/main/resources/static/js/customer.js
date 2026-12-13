@@ -55,23 +55,39 @@ function remainingReturnDays(deliveredAt) {
     return Math.max(0, 14 - Math.floor(elapsed / 86400000));
 }
 
-function renderReturnForm(order, daysLeft) {
+function renderReturnForm(order, daysLeft, allowBeforeDelivery = false) {
     const wrapper = document.createElement("div");
-    wrapper.className = "portal-return-box";
+    wrapper.className = "portal-return-box portal-order-return";
     if (daysLeft === null) {
-        wrapper.textContent = ShopShip.t("Delivery date is not available yet.");
+        const note = document.createElement("p");
+        note.textContent = allowBeforeDelivery
+            ? ShopShip.t("You can request a return before delivery; the 14-day period starts after delivery.")
+            : ShopShip.t("Delivery date is not available yet.");
+        wrapper.appendChild(note);
+    } else {
+        const note = document.createElement("p");
+        note.className = daysLeft > 0 ? "return-deadline-open" : "return-deadline-closed";
+        note.textContent = daysLeft > 0
+            ? `${ShopShip.t("Return period remaining")}: ${daysLeft} ${ShopShip.t(daysLeft === 1 ? "day" : "days")}.`
+            : ShopShip.t("The 14-day return period has ended.");
+        wrapper.appendChild(note);
+    }
+
+    const toggle = document.createElement("button");
+    toggle.className = "portal-primary-button portal-return-trigger";
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.innerHTML = `<span>${ShopShip.t("Request return")}</span><span class="portal-return-trigger-arrow" aria-hidden="true">→</span>`;
+    if ((!allowBeforeDelivery && daysLeft === null) || (daysLeft !== null && daysLeft <= 0)) {
+        toggle.disabled = true;
+        toggle.title = ShopShip.t("Return is unavailable");
+        wrapper.appendChild(toggle);
         return wrapper;
     }
-    const note = document.createElement("p");
-    note.className = daysLeft > 0 ? "return-deadline-open" : "return-deadline-closed";
-    note.textContent = daysLeft > 0
-        ? `${ShopShip.t("Return period remaining")}: ${daysLeft} ${ShopShip.t(daysLeft === 1 ? "day" : "days")}.`
-        : ShopShip.t("The 14-day return period has ended.");
-    wrapper.appendChild(note);
-    if (daysLeft <= 0) return wrapper;
 
     const form = document.createElement("form");
     form.className = "customer-return-form";
+    form.hidden = true;
     form.innerHTML = `
         <label>${ShopShip.t("Return reason")}
             <select name="reason" required>
@@ -85,8 +101,13 @@ function renderReturnForm(order, daysLeft) {
         <label>${ShopShip.t("Additional notes (optional)")}
             <textarea name="notes" rows="2" maxlength="1000" placeholder="${ShopShip.t("Tell us a little more")}"></textarea>
         </label>
-        <button class="portal-secondary-button" type="submit">${ShopShip.t("Request return")}</button>
+        <button class="portal-primary-button portal-return-submit" type="submit">${ShopShip.t("Submit return request")} <span aria-hidden="true">→</span></button>
     `;
+    toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        form.hidden = expanded;
+    });
     form.addEventListener("submit", async event => {
         event.preventDefault();
         const button = form.querySelector("button");
@@ -113,96 +134,127 @@ function renderReturnForm(order, daysLeft) {
             button.disabled = false;
         }
     });
-    wrapper.appendChild(form);
+    wrapper.append(toggle, form);
     return wrapper;
+}
+
+function renderUnavailableReturnAction() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "portal-primary-button portal-return-trigger";
+    button.disabled = true;
+    button.title = ShopShip.t("Return is available after delivery");
+    button.innerHTML = `<span>${ShopShip.t("Request return")}</span><span class="portal-return-trigger-arrow" aria-hidden="true">→</span>`;
+    return button;
+}
+
+function shipmentProgressIndex(status) {
+    const normalized = String(status || "PENDING").toUpperCase().replaceAll(" ", "_");
+    if (normalized === "DELIVERED") return 3;
+    if (["IN_TRANSIT", "OUT_FOR_DELIVERY"].includes(normalized)) return 2;
+    if (["PRE_TRANSIT", "LABEL_CREATED", "RATES_AVAILABLE", "PROCESSING"].includes(normalized)) return 1;
+    return 0;
 }
 
 function renderOrderCard(order, shipment, events, returnRequest) {
     const card = document.createElement("article");
     card.className = "customer-order-card";
     const status = shipment?.status || order.status || "PENDING";
+
     const top = document.createElement("div");
     top.className = "customer-order-top";
+
+    const titleGroup = document.createElement("div");
+    titleGroup.className = "portal-order-heading";
+    const icon = document.createElement("span");
+    icon.className = "portal-order-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="M7 4.5h10a1.5 1.5 0 0 1 1.5 1.5v14H5.5V6A1.5 1.5 0 0 1 7 4.5Z"/><path d="M9 4.5V3h6v1.5M8.5 9h7M8.5 12.5h7M8.5 16h5"/></svg>`;
+
     const heading = document.createElement("div");
+    heading.className = "portal-order-title";
     const orderId = document.createElement("span");
     orderId.className = "portal-order-id";
-    orderId.textContent = `ORDER #${order.id}`;
+    orderId.textContent = `${ShopShip.t("Order")} #${order.id}`;
     const created = document.createElement("p");
     created.textContent = dateTime(order.createdAt);
     heading.append(orderId, created);
+
+    titleGroup.append(icon, heading);
     const badge = document.createElement("span");
     badge.className = `portal-status status-${String(status).toLowerCase().replaceAll("_", "-")}`;
-    badge.textContent = statusLabel(status);
-    top.append(heading, badge);
+    const badgeIcon = document.createElement("span");
+    badgeIcon.className = "portal-status-icon";
+    badgeIcon.setAttribute("aria-hidden", "true");
+    badgeIcon.innerHTML = shipmentProgressIndex(status) >= 2
+        ? `<svg viewBox="0 0 24 24"><path d="M2.5 7h11v10h-11zM13.5 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>`
+        : `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>`;
+    const badgeText = document.createElement("span");
+    badgeText.textContent = statusLabel(status);
+    badge.append(badgeIcon, badgeText);
+    top.append(titleGroup, badge);
     card.appendChild(top);
 
+    const summary = document.createElement("div");
+    summary.className = "portal-order-summary";
+
+    const products = document.createElement("section");
+    products.className = "portal-order-summary-cell portal-order-products-cell";
+    const productsLabel = document.createElement("strong");
+    productsLabel.className = "portal-order-summary-label";
+    productsLabel.textContent = ShopShip.t("Products");
     const itemList = document.createElement("ul");
-    itemList.className = "portal-item-list";
+    itemList.className = "portal-item-list portal-order-products";
     (order.items || []).forEach(item => {
         const row = document.createElement("li");
-        const itemName = document.createElement("span");
-        itemName.textContent = `${item.productName || ShopShip.t("Product")} × ${item.quantity}`;
-        const itemTotal = document.createElement("strong");
-        itemTotal.textContent = money(Number(item.unitPrice || 0) * Number(item.quantity || 0));
-        row.append(itemName, itemTotal);
+        row.textContent = `${item.productName || ShopShip.t("Product")} × ${item.quantity}`;
         itemList.appendChild(row);
     });
-    card.appendChild(itemList);
+    products.append(productsLabel, itemList);
 
+    const totalCell = document.createElement("section");
+    totalCell.className = "portal-order-summary-cell portal-order-total-cell";
+    const totalLabel = document.createElement("strong");
+    totalLabel.className = "portal-order-summary-label";
+    totalLabel.textContent = ShopShip.t("Order total");
     const total = document.createElement("div");
     total.className = "portal-order-total";
-    const totalLabel = document.createElement("span");
-    totalLabel.textContent = ShopShip.t("Order total");
     const totalAmount = document.createElement("strong");
     totalAmount.textContent = money(order.totalAmount);
-    total.append(totalLabel, totalAmount);
-    card.appendChild(total);
+    total.appendChild(totalAmount);
+    totalCell.append(totalLabel, total);
 
+    const addressCell = document.createElement("section");
+    addressCell.className = "portal-order-summary-cell portal-order-address-cell";
+    const addressLabel = document.createElement("strong");
+    addressLabel.className = "portal-order-summary-label";
+    addressLabel.textContent = ShopShip.t("Delivery address");
     const address = document.createElement("p");
     address.className = "portal-order-address";
-    address.textContent = `${order.shippingStreet || ""}, ${order.shippingCity || ""} ${order.shippingPostalCode || ""}, ${order.shippingCountry || "BA"}`;
-    card.appendChild(address);
-
-    if (shipment) {
-        const tracking = document.createElement("section");
-        tracking.className = "portal-tracking-panel";
-        const title = document.createElement("strong");
-        title.textContent = ShopShip.t("EasyPost tracking");
-        const latestEvent = events[events.length - 1];
-        const update = document.createElement("p");
-        const latestDetail = latestEvent?.message || latestEvent?.statusDetail || ShopShip.t("No carrier scan has been received yet.");
-        update.textContent = `${ShopShip.t("Latest location or status update")}: ${latestDetail}`;
-        const updatedAt = document.createElement("small");
-        updatedAt.textContent = `${ShopShip.t("Last update")}: ${dateTime(latestEvent?.eventDate || shipment.createdAt)}`;
-        tracking.append(title, update, updatedAt);
-        const actions = document.createElement("div");
-        actions.className = "portal-tracking-actions";
-        if (shipment.trackingCode) {
-            const code = document.createElement("span");
-            code.className = "portal-tracking-code";
-            code.textContent = shipment.trackingCode;
-            actions.appendChild(code);
-        }
-        if (shipment.trackingUrl) {
-            const link = document.createElement("a");
-            link.href = shipment.trackingUrl;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = `${ShopShip.t("Track package")} →`;
-            actions.appendChild(link);
-        }
-        tracking.appendChild(actions);
-        card.appendChild(tracking);
-    }
-
+    const addressIcon = document.createElement("span");
+    addressIcon.className = "portal-address-icon";
+    addressIcon.setAttribute("aria-hidden", "true");
+    addressIcon.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>`;
+    const addressText = document.createElement("span");
+    addressText.textContent = `${order.shippingStreet || ""}, ${order.shippingCity || ""} ${order.shippingPostalCode || ""}, ${order.shippingCountry || "BA"}`;
+    address.append(addressIcon, addressText);
+    addressCell.append(addressLabel, address);
+    const actionCell = document.createElement("section");
+    actionCell.className = "portal-order-summary-cell portal-order-action-cell";
     if (returnRequest) {
         const statusBox = document.createElement("p");
         statusBox.className = "portal-return-existing";
         statusBox.textContent = `${ShopShip.t("Return request")}: ${statusLabel(returnRequest.status)}${returnRequest.reason ? ` · ${ShopShip.t(returnRequest.reason)}` : ""}`;
-        card.appendChild(statusBox);
-    } else if (String(status).toLowerCase() === "delivered") {
-        card.appendChild(renderReturnForm(order, remainingReturnDays(deliveredEvent(events)?.eventDate)));
+        actionCell.appendChild(statusBox);
+    } else if (shipment && String(status).toLowerCase() === "delivered") {
+        actionCell.appendChild(renderReturnForm(order, remainingReturnDays(deliveredEvent(events)?.eventDate)));
+    } else if (shipment) {
+        actionCell.appendChild(renderReturnForm(order, null, true));
+    } else {
+        actionCell.appendChild(renderUnavailableReturnAction());
     }
+    summary.append(products, totalCell, addressCell, actionCell);
+    card.appendChild(summary);
     return card;
 }
 

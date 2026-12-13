@@ -89,7 +89,7 @@ public class ShipmentService {
     }
 
     @Transactional
-    public ShipmentResponse createAndBuyReturn(Shipment originalShipment) {
+    public ShipmentResponse createReturnShipment(Shipment originalShipment) {
         Map<String, Object> fromAddress;
         Map<String, Object> toAddress;
         Map<String, Object> parcel;
@@ -111,31 +111,7 @@ public class ShipmentService {
                 parcel,
                 true,
                 originalShipment);
-
-        String cheapestRateId = null;
-        BigDecimal cheapestAmount = null;
-        for (Map<String, Object> rate : created.rates()) {
-            Object rateId = rate.get("id");
-            Object rateValue = rate.get("rate");
-            if (rateId == null || rateValue == null) {
-                continue;
-            }
-            BigDecimal amount;
-            try {
-                amount = new BigDecimal(rateValue.toString());
-            } catch (NumberFormatException exception) {
-                continue;
-            }
-            if (amount.signum() < 0 || (cheapestAmount != null && amount.compareTo(cheapestAmount) >= 0)) {
-                continue;
-            }
-            cheapestAmount = amount;
-            cheapestRateId = rateId.toString();
-        }
-        if (cheapestRateId == null) {
-            throw new IllegalStateException("EasyPost returned no purchasable rates for the return shipment.");
-        }
-        return buy(created.shipment().getId(), cheapestRateId);
+        return ShipmentResponse.from(created.shipment());
     }
 
     private Map<String, Object> addressFrom(JsonNode address) {
@@ -670,7 +646,9 @@ public class ShipmentService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Rate recovery is only available for return shipments.");
         }
         if (shipment.getEasyPostShipmentId() == null || shipment.getEasyPostShipmentId().isBlank()) {
-            throw new IllegalStateException("Shipment has no EasyPost ID.");
+            return Map.of(
+                    "shipment", ShipmentResponse.from(shipment),
+                    "rates", localRates(shipment.getId()));
         }
         JsonNode remote = easyPost.retrieve(shipment.getEasyPostShipmentId());
         return Map.of(

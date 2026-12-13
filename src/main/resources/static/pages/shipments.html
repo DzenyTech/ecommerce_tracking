@@ -48,15 +48,18 @@
         </div>
 
         <div class="summary-content" id="orderSummaryContent" hidden>
-            <div class="summary-heading">
-                <div>
+            <div class="shipment-card-header">
+                <span class="shipment-order-mark" aria-hidden="true">01</span>
+                <div class="shipment-order-identity">
                     <span class="eyebrow">ORDER OVERVIEW</span>
                     <h2 id="summaryCustomerName">Customer</h2>
-                    <p id="summaryOrderMeta"></p>
-                </div>
-                <div class="summary-status-actions">
-                    <span class="status-badge" id="summaryStatusBadge">Awaiting shipment</span>
-                    <button class="text-button" id="refreshStatusButton" type="button" hidden>Refresh status</button>
+                    <div class="shipment-order-meta">
+                        <p id="summaryOrderMeta"></p>
+                        <div class="summary-status-actions">
+                            <span class="status-badge" id="summaryStatusBadge">Awaiting shipment</span>
+                            <button class="text-button" id="refreshStatusButton" type="button" hidden>Refresh status</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -71,37 +74,31 @@
             </div>
 
             <div class="summary-grid">
-                <div class="summary-detail">
-                    <div class="summary-detail-heading">
-                        <span class="detail-icon" aria-hidden="true">⌖</span>
-                        <div>
-                            <span class="detail-label">SHIP TO</span>
-                            <strong id="summaryAddressName">—</strong>
-                        </div>
-                    </div>
+                <div class="summary-detail address-summary-detail">
+                    <span class="detail-label">DELIVERY ADDRESS</span>
+                    <strong id="summaryAddressName">—</strong>
                     <p id="summaryAddress"></p>
                 </div>
                 <div class="summary-detail items-detail">
-                    <div class="summary-detail-heading">
-                        <span class="detail-icon" aria-hidden="true">▤</span>
-                        <div>
-                            <span class="detail-label">ORDER ITEMS</span>
-                            <strong id="summaryItemCount">—</strong>
-                        </div>
-                    </div>
-                    <ul id="summaryItems"></ul>
+                    <span class="detail-label">ORDER TOTAL</span>
                     <strong class="order-total" id="summaryTotal"></strong>
+                    <details class="order-items-details">
+                        <summary id="summaryItemCount">Order items</summary>
+                        <ul id="summaryItems"></ul>
+                    </details>
                 </div>
                 <aside class="tracking-status-card">
-                    <span class="detail-label">EASYPOST TRACKING</span>
-                    <strong class="tracking-status-title" id="summaryTrackingStatus">Not shipped</strong>
+                    <span class="detail-label">TRACKING NUMBER</span>
                     <span class="tracking-code" id="summaryTrackingCode">Create a shipment to receive tracking.</span>
+                    <strong class="tracking-status-title" id="summaryTrackingStatus">Not shipped</strong>
                     <span class="last-updated" id="summaryLastUpdated">No tracking activity yet</span>
-                    <a class="tracking-link" id="summaryTrackingLink" href="#" target="_blank" rel="noopener" hidden>
-                        Open official tracking <span aria-hidden="true">↗</span>
-                    </a>
                     <span class="tracking-link-placeholder" id="summaryNoTracking">Tracking link appears after label purchase.</span>
                 </aside>
+                <div class="tracking-action-cell">
+                    <a class="tracking-link" id="summaryTrackingLink" href="#" target="_blank" rel="noopener" hidden>
+                        Shipment tracking <span aria-hidden="true">→</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>

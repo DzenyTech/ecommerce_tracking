@@ -61,7 +61,7 @@ public class ReturnRequestController {
             @PathVariable Long id,
             HttpServletRequest servletRequest) {
         auth.requireRole(servletRequest, UserRole.ADMIN);
-        return service.approveAndGenerateReturnLabel(id);
+        return service.approveAndCreateReturnShipment(id);
     }
 
     @PostMapping("/{id}/reject")

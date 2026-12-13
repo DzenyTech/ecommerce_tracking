@@ -31,8 +31,32 @@
 }
 
 .stat-card:nth-child(3) {
-    border-color: #3b9c74;
+    border-color: #e9cf83;
 }
+
+.stat-card:nth-child(2) .stat-icon {
+    background-color: #e9e0ff;
+    color: #7656c8;
+}
+
+.stat-card:nth-child(2) .stat-arrow {
+    background-color: #eee7ff;
+    color: #7049b8;
+}
+
+.stat-card:nth-child(2)::after { background-color: #e8defc; }
+
+.stat-card:nth-child(3) .stat-icon {
+    background-color: #fff0c4;
+    color: #a87a16;
+}
+
+.stat-card:nth-child(3) .stat-arrow {
+    background-color: #fff5d6;
+    color: #a87a16;
+}
+
+.stat-card:nth-child(3)::after { background-color: #fff0bd; }
 
 .stat-arrow {
     flex-shrink: 0;

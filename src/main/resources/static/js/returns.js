@@ -58,7 +58,7 @@ function renderRates(row, request, response) {
     const panel = document.createElement("div");
     panel.className = "return-rates-panel";
     const heading = document.createElement("h3");
-    heading.textContent = ShopShip.t("Available EasyPost rates");
+    heading.textContent = ShopShip.t("Available return rates");
     panel.appendChild(heading);
     const rates = Array.isArray(response.rates) ? response.rates : [];
     if (!rates.length) {
@@ -153,15 +153,14 @@ function renderRequest(request) {
     if (request.trackingUrl) actionGroup.appendChild(actionLink("Track →", request.trackingUrl));
     if (request.labelUrl) actionGroup.appendChild(actionLink("Label", request.labelUrl));
     if (["REQUESTED", "PENDING"].includes(String(request.status).toUpperCase())) {
-        const approve = actionButton("Approve and generate return label", async () => {
+        const approve = actionButton("Create return", async () => {
             approve.disabled = true;
             try {
                 const updated = await ShopShip.api(`/api/returns/${request.id}/approve`, {method: "POST"});
-                const tracking = updated.trackingCode
-                    ? ` ${ShopShip.t("Tracking")}: ${updated.trackingCode}`
-                    : "";
-                showReturnsMessage(`${ShopShip.t("Return label generated.")}${tracking}`, "success");
+                showReturnsMessage("Return shipment created. Choose a rate to purchase its label.", "success");
                 await loadReturnRequests();
+                const refreshedRow = returnRequestsBody.querySelector(`tr[data-request-id="${request.id}"]`);
+                if (refreshedRow) await recoverReturnRates(updated, refreshedRow);
             } catch (error) {
                 showReturnsMessage(error.message, "error");
                 approve.disabled = false;

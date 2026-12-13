@@ -129,6 +129,8 @@ function renderReturnRequestCell(request) {
 
 function appendActionButtons(row, order, state) {
     const action = document.createElement("td");
+    const actionGroup = document.createElement("div");
+    actionGroup.className = "order-action-group";
     const viewButton = document.createElement("button");
     viewButton.className = "order-action-btn view-btn";
     viewButton.type = "button";
@@ -144,7 +146,7 @@ function appendActionButtons(row, order, state) {
         row.after(renderOrderDetails(order));
         viewButton.setAttribute("aria-expanded", "true");
     });
-    action.appendChild(viewButton);
+    actionGroup.appendChild(viewButton);
 
     if (state.key === "pending") {
         const shipButton = document.createElement("button");
@@ -155,7 +157,7 @@ function appendActionButtons(row, order, state) {
             const query = new URLSearchParams({orderId: String(order.id)});
             window.location.assign(`shipments.html?${query.toString()}#createShipmentForm`);
         });
-        action.appendChild(shipButton);
+        actionGroup.appendChild(shipButton);
     } else if (state.key === "transit" || state.key === "delivered") {
         const shipment = shipmentByOrderId.get(order.id);
         if (shipment?.trackingCode) {
@@ -165,9 +167,10 @@ function appendActionButtons(row, order, state) {
             trackingLink.target = shipment.trackingUrl ? "_blank" : "_self";
             trackingLink.rel = "noopener";
             trackingLink.textContent = ShopShip.t("Track");
-            action.appendChild(trackingLink);
+            actionGroup.appendChild(trackingLink);
         }
     }
+    action.appendChild(actionGroup);
     row.appendChild(action);
 }
 
@@ -197,7 +200,7 @@ function renderOrder(order) {
 
     const statusCell = document.createElement("td");
     const status = document.createElement("span");
-    status.className = `status ${state.key}`;
+    status.className = `status ${state.key}${state.label === ShopShip.t("Label created") ? " label-created" : ""}`;
     status.textContent = state.label;
     statusCell.appendChild(status);
     row.appendChild(statusCell);

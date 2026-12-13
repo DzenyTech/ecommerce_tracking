@@ -416,6 +416,11 @@
     color: #1765c1;
 }
 
+.orders-table .status.label-created {
+    background-color: #eee7ff;
+    color: #7049b8;
+}
+
 .orders-table .pending {
     background-color: #fff3dc;
     color: #b7791f;
@@ -483,6 +488,16 @@
     font-weight: 600;
     cursor: pointer;
     transition: 0.25s ease;
+}
+
+.order-action-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+a.order-action-btn {
+    text-decoration: none;
 }
 
 .view-btn {
@@ -705,4 +720,52 @@ body {
     width: 28px;
     height: 28px;
     object-fit: contain;
+}
+
+/* Distinct soft colors for the order statistics cards. */
+.orders-stats .order-stat-card:nth-child(2) {
+    border-color: #b8a6ed;
+    background-color: #fff;
+}
+.orders-stats .order-stat-card:nth-child(2)::after { background-color: #e8defc; }
+.orders-stats .order-stat-card:nth-child(2) .order-stat-icon {
+    background-color: #e9e0ff;
+    color: #7656c8;
+}
+
+.orders-stats .order-stat-card:nth-child(3) {
+    border-color: #9ad4ae;
+    background-color: #fff;
+}
+.orders-stats .order-stat-card:nth-child(3)::after { background-color: #d9f1e1; }
+.orders-stats .order-stat-card:nth-child(3) .order-stat-icon {
+    background-color: #ddf3e4;
+    color: #388c58;
+}
+
+.orders-stats .order-stat-card:nth-child(4) {
+    border-color: #e9cf83;
+    background-color: #fff;
+}
+.orders-stats .order-stat-card:nth-child(4)::after { background-color: #fff0bd; }
+.orders-stats .order-stat-card:nth-child(4) .order-stat-icon {
+    background-color: #fff0c4;
+    color: #a87a16;
+}
+
+/* Match table status badges to the corresponding order statistic cards. */
+.orders-table .status.pending {
+    background-color: #e9e0ff;
+    color: #7656c8;
+}
+
+.orders-table .status.transit,
+.orders-table .status.label-created {
+    background-color: #ddf3e4;
+    color: #388c58;
+}
+
+.orders-table .status.delivered {
+    background-color: #fff0c4;
+    color: #a87a16;
 }

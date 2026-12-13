@@ -170,7 +170,7 @@
         "Password": "Lozinka",
         "Enter your password": "Unesite lozinku",
         "WELCOME BACK": "DOBRO DOŠLI NAZAD",
-        "Sign in to ShopShip": "Prijavite se u ShopShip",
+        "Sign in to ShopShip": "Prijavite se na ShopShip",
         "Use your account to continue.": "Prijavite se svojim računom za nastavak.",
         "QUICK DEMO ACCESS": "BRZI DEMO PRISTUP",
         "Sign in as Admin": "Prijava kao administrator",
@@ -187,6 +187,10 @@
         "NEW ORDER": "NOVA NARUDŽBA",
         "Create an order": "Kreiraj narudžbu",
         "Select a product and enter the parcel and Bosnia and Herzegovina delivery details.": "Odaberite proizvod i unesite podatke o paketu i dostavi u Bosni i Hercegovini.",
+        "Product & package": "Proizvod i paket",
+        "Choose the item and confirm its parcel size.": "Odaberite proizvod i potvrdite dimenzije paketa.",
+        "Delivery details": "Podaci za dostavu",
+        "Enter the recipient and destination address.": "Unesite primaoca i adresu dostave.",
         "Product": "Proizvod",
         "Choose a product": "Odaberite proizvod",
         "No products are available": "Nema dostupnih proizvoda",
@@ -209,7 +213,14 @@
         "Shipment status and available return actions for your orders.": "Status pošiljke i dostupne opcije povrata za vaše narudžbe.",
         "Refresh": "Osvježi",
         "Loading your orders…": "Učitavanje narudžbi…",
+        "Products": "Proizvodi",
         "Order total": "Ukupno",
+        "Delivery address": "Adresa dostave",
+        "Shipment tracking": "Praćenje pošiljke",
+        "Status": "Status",
+        "Order received": "Narudžba primljena",
+        "Processing": "U obradi",
+        "In Transit": "U transportu",
         "EasyPost tracking": "EasyPost praćenje",
         "No carrier scan has been received yet.": "Kurir još nije poslao ažuriranje praćenja.",
         "Last update": "Zadnje ažuriranje",
@@ -219,6 +230,7 @@
         "Return requested": "Povrat zatražen",
         "Rates available": "Cijene dostupne",
         "Delivery date is not available yet.": "Datum isporuke još nije dostupan.",
+        "You can request a return before delivery; the 14-day period starts after delivery.": "Povrat možete zatražiti i prije isporuke; rok od 14 dana počinje nakon isporuke.",
         "Return period remaining": "Preostalo za povrat",
         "day": "dan",
         "days": "dana",
@@ -228,6 +240,7 @@
         "Additional notes (optional)": "Dodatne napomene (opcionalno)",
         "Tell us a little more": "Unesite dodatne informacije",
         "Request return": "Zatraži povrat",
+        "Submit return request": "Pošalji zahtjev za povrat",
         "Return request submitted.": "Zahtjev za povrat je poslan.",
         "Return label generated.": "Povratna adresnica je kreirana.",
         "You have no orders yet.": "Još nemate narudžbi.",
@@ -310,6 +323,7 @@
         "Tracking": "Praćenje",
         "No customer return requests have been submitted.": "Kupci još nisu poslali zahtjeve za povrat.",
         "Available EasyPost rates": "Dostupne EasyPost cijene",
+        "Available return rates": "Dostupne tarife za povrat",
         "EasyPost returned no rates for this package.": "EasyPost nije vratio cijene za ovaj paket.",
         "Buy return label": "Kupi povratnu adresnicu",
         "Return label purchased.": "Povratna adresnica je kupljena.",
@@ -318,17 +332,18 @@
         "Resume label purchase": "Nastavi kupovinu adresnice",
         "Reject": "Odbij",
         "Approve and generate return label": "Odobri i generiši povratnu adresnicu",
+        "Create return": "Kreiraj povrat",
         "Reject this return request?": "Želite li odbiti ovaj zahtjev za povrat?",
         "Return request rejected.": "Zahtjev za povrat je odbijen.",
         "ADMIN APPROVAL": "ADMINISTRATORSKO ODOBRENJE",
         "Review customer requests": "Pregled zahtjeva kupaca",
         "Customers submit return requests from their portal; administrators review and approve them here.": "Kupci podnose zahtjeve za povrat iz svog portala, a administratori ih ovdje pregledaju i odobravaju.",
-        "One-click label generation": "Kreiranje adresnice jednim klikom",
-        "Approving a pending request creates the return shipment and purchases the lowest available rate.": "Odobrenjem zahtjeva kreira se povratna pošiljka i kupuje najpovoljnija dostupna tarifa.",
+        "Choose a return rate": "Odabir tarife za povrat",
+        "Approving a request creates the return shipment. Select a rate to purchase its label.": "Odobrenjem zahtjeva kreira se povratna pošiljka. Odaberite tarifu za kupovinu adresnice.",
         "The customer’s original order dimensions are reused for the return.": "Za povrat se koriste dimenzije originalne narudžbe kupca.",
         "REVIEW → APPROVE → LABEL": "PREGLED → ODOBRENJE → ADRESNICA",
         "Requests are validated by the backend.": "Backend provjerava uslove zahtjeva.",
-        "The customer can submit a request only within 14 days of the recorded delivery date.": "Kupac može podnijeti zahtjev samo u roku od 14 dana od evidentirane isporuke.",
+        "Customers can request a return for a shipped order; delivered orders are subject to a 14-day return window.": "Kupci mogu zatražiti povrat za poslanu narudžbu; za isporučene narudžbe važi rok od 14 dana.",
         "Review the customer’s reason": "Pregledajte razlog kupca",
         "Order, original shipment, reason and notes appear in the request row.": "Narudžba, originalna pošiljka, razlog i napomene prikazani su u redu zahtjeva.",
         "Approve to generate the label": "Odobrite zahtjev za kreiranje adresnice",
@@ -463,9 +478,15 @@
                 link.href = href;
                 link.textContent = label;
                 const [page, hash] = href.split("#");
-                if (location.pathname.endsWith(page) && (!hash || location.hash === `#${hash}`)) {
+                const matchesCurrentLocation = location.pathname.endsWith(page)
+                    && (hash ? location.hash === `#${hash}` : !location.hash);
+                if (matchesCurrentLocation) {
                     link.classList.add("active");
                 }
+                link.addEventListener("click", () => {
+                    links.querySelectorAll(".nav-link").forEach(navLink => navLink.classList.remove("active"));
+                    link.classList.add("active");
+                });
                 links.appendChild(link);
             });
         }

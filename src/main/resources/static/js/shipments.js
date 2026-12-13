@@ -213,7 +213,7 @@ function renderOrderSummary(order, shipment, events) {
             itemList.appendChild(row);
         });
     }
-    document.getElementById("summaryTotal").textContent = `Total · ${formatMoney(order.totalAmount)}`;
+    document.getElementById("summaryTotal").textContent = formatMoney(order.totalAmount);
 
     const event = latestEvent(events);
     const status = event?.status || shipment?.status || "created";

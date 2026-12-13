@@ -97,20 +97,23 @@ public class ReturnRequestService {
         if (customerId != null && !order.getCustomer().getId().equals(customerId)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only request a return for your own order.");
         }
-        List<Shipment> deliveredShipments = shipments.findByOrder_IdAndIsReturnFalse(order.getId())
-                .stream()
-                .filter(shipment -> "delivered".equalsIgnoreCase(shipment.getStatus()))
-                .toList();
-        if (deliveredShipments.isEmpty()) {
+        List<Shipment> originalShipments = shipments.findByOrder_IdAndIsReturnFalse(order.getId());
+        if (originalShipments.isEmpty()) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "A return can only be requested for an order with a delivered shipment.");
+                    "A return can only be requested after the order has a shipment.");
         }
-        Shipment originalShipment = deliveredShipments.stream()
+        Shipment originalShipment = originalShipments.stream()
+                .filter(shipment -> "delivered".equalsIgnoreCase(shipment.getStatus()))
                 .max(Comparator.comparing(shipment ->
                         deliveryEventDate(shipment).orElse(LocalDateTime.MIN)))
-                .orElseThrow();
-        LocalDateTime deliveredAt = requireRecentDelivery(originalShipment);
+                .orElseGet(() -> originalShipments.stream()
+                        .max(Comparator.comparing(Shipment::getId))
+                        .orElseThrow());
+        LocalDateTime deliveredAt = null;
+        if ("delivered".equalsIgnoreCase(originalShipment.getStatus())) {
+            deliveredAt = requireRecentDelivery(originalShipment);
+        }
 
         boolean requestAlreadyExists = returnRequests.findByOrder_IdOrderByRequestedAtDesc(order.getId())
                 .stream()
@@ -142,7 +145,7 @@ public class ReturnRequestService {
     }
 
     @Transactional
-    public ReturnRequestResponse approveAndGenerateReturnLabel(Long id) {
+    public ReturnRequestResponse approveAndCreateReturnShipment(Long id) {
         ReturnRequest returnRequest = findForUpdate(id);
         if (!"REQUESTED".equals(returnRequest.getStatus())
                 && !"PENDING".equals(returnRequest.getStatus())) {
@@ -163,15 +166,12 @@ public class ReturnRequestService {
                             "The original order shipment is no longer eligible for return."));
         }
 
-        ShipmentResponse purchasedShipment = shipmentService.createAndBuyReturn(originalShipment);
-        if (purchasedShipment.trackingCode() == null || purchasedShipment.labelUrl() == null) {
-            throw new IllegalStateException("The return label purchase completed without tracking or label details.");
-        }
-        Shipment returnShipment = shipments.findById(purchasedShipment.id())
+        ShipmentResponse createdShipment = shipmentService.createReturnShipment(originalShipment);
+        Shipment returnShipment = shipments.findById(createdShipment.id())
                 .orElseThrow(() -> new IllegalStateException("Created return shipment was not persisted."));
 
         returnRequest.setReturnShipment(returnShipment);
-        returnRequest.setStatus("LABEL_GENERATED");
+        returnRequest.setStatus("APPROVED");
         returnRequest.setProcessedAt(LocalDateTime.now());
         return ReturnRequestResponse.from(returnRequests.save(returnRequest));
     }
@@ -186,7 +186,9 @@ public class ReturnRequestService {
         }
         returnRequest.setStatus("REJECTED");
         returnRequest.setProcessedAt(LocalDateTime.now());
-        returnRequest.getOrder().setStatus("DELIVERED");
+        if (returnRequest.getOriginalShipment() != null) {
+            returnRequest.getOrder().setStatus(returnRequest.getOriginalShipment().getStatus().toUpperCase());
+        }
         orders.save(returnRequest.getOrder());
         return ReturnRequestResponse.from(returnRequests.save(returnRequest));
     }
